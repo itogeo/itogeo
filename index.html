@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ito Geospatial</title>
-<meta name="description" content="Ito Geospatial makes maps from satellite imagery and public records. Bozeman, Montana.">
+<title>GIS and custom maps in Bozeman, Montana | Ito Geospatial</title>
+<meta name="description" content="GIS, cartography and web maps for land trusts, businesses and agencies in Montana. Ito Geospatial is a mapping studio in Bozeman.">
 <link rel="canonical" href="https://itogeospatial.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://itogeospatial.com/">
-<meta property="og:title" content="Ito Geospatial">
+<meta property="og:title" content="Ito Geospatial: GIS and custom maps in Bozeman, Montana">
 <meta property="og:description" content="Maps from satellite imagery and public records. Bozeman, Montana.">
 <meta property="og:image" content="https://itogeospatial.com/assets/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -16,37 +16,56 @@
 <link rel="icon" href="/favicon.ico">
 <link rel="preload" href="/assets/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Ito Geospatial","legalName":"Ito Geospatial LLC","url":"https://itogeospatial.com/","email":"itogeospatial@gmail.com","image":"https://itogeospatial.com/assets/img/share.jpg","logo":"https://itogeospatial.com/data/logo.jpg","description":"GIS, cartography, satellite imagery and web maps in Bozeman, Montana.","address":{"@type":"PostalAddress","addressLocality":"Bozeman","addressRegion":"MT","addressCountry":"US"},"areaServed":{"@type":"State","name":"Montana"},"knowsAbout":["GIS","Cartography","Remote sensing","Web maps","Parcel data"],"sameAs":["https://github.com/itogeo"]}
+</script>
 </head>
 <body>
 <a class="skip" href="#work">Skip to the work</a>
 
 <header class="hero" id="top">
   <div class="scene">
-    <img src="/assets/img/first-snow.webp" srcset="/assets/img/first-snow-1500.webp 1500w, /assets/img/first-snow.webp 2400w" sizes="max(100vw, 163svh)" width="2400" height="1473" fetchpriority="high" alt="Satellite image of the Gallatin Valley, the Bridger Range and the Crazy Mountains after the first snow, October 16, 2026">
-  </div>
-  <div class="scene snowmap">
-    <img src="/assets/img/first-snow-map.webp" srcset="/assets/img/first-snow-map-1500.webp 1500w, /assets/img/first-snow-map.webp 2400w" sizes="max(100vw, 163svh)" width="2400" height="1473" alt="The Snowline map of the same morning, with snow drawn in blue">
+    <img src="/assets/img/ennis-photo.webp" srcset="/assets/img/ennis-photo-1600.webp 1600w, /assets/img/ennis-photo.webp 2800w" sizes="max(100vw, 160svh)" width="2800" height="1750" fetchpriority="high" alt="Aerial photo of Ennis, Montana, with the Madison River running past the town">
   </div>
   <div class="shade"></div>
-  <div class="scene places" aria-hidden="true"><div>
-    <span style="left:33.7%;top:75.7%">Bozeman</span>
-    <span style="left:41.5%;top:50%">Bridger Range</span>
-    <span style="left:61.6%;top:78.4%">Livingston</span>
-  </div></div>
-  <input id="swipe" type="range" min="0" max="100" step="0.5" value="60" aria-label="Slide between the satellite image and the snow map">
+  <div class="scene data">
+    <img src="/assets/img/ennis-map.webp" srcset="/assets/img/ennis-map-1600.webp 1600w, /assets/img/ennis-map.webp 2800w" sizes="max(100vw, 160svh)" width="2800" height="1750" alt="The same place drawn from public data: property lines, buildings, roads, the school, streams and wetlands">
+    <div class="places" aria-hidden="true">
+      <span style="left:50%;top:48%">Ennis School</span>
+      <span style="left:51.5%;top:33.7%">Medical center</span>
+      <span style="left:62.6%;top:66%">Madison River</span>
+      <span style="left:83%;top:26%">Wetland</span>
+    </div>
+  </div>
+  <input id="swipe" type="range" min="0" max="100" step="0.5" value="47" aria-label="Slide between the aerial photo and the map data">
   <div class="line" aria-hidden="true"></div>
 
   <nav aria-label="Main">
     <a class="logo" href="#top"><img src="/assets/img/logo-white.webp" width="400" height="313" alt="Ito Geospatial"></a>
     <a href="#work">Work</a>
-    <a href="https://github.com/itogeo">GitHub</a>
+    <a href="#services">Services</a>
     <a href="#contact">Contact</a>
   </nav>
-  <h1>Maps from satellite imagery and public records.</h1>
-  <p class="caption"><b>Drag to turn the satellite image into a snow map.</b> Sentinel-2, October 16, 2026. Bozeman, Montana.</p>
+  <h1>Maps from imagery and public records.</h1>
+  <div class="caption">
+    <p><b>One place, two views. Drag to compare.</b> Ennis, Montana.</p>
+    <ul>
+      <li style="--c:#8d9294">Property lines</li><li style="--c:#f3d9b1">Homes and other buildings</li><li style="--c:#ee8a5f">Businesses</li><li style="--c:#ffd23f">Schools</li><li style="--c:#c9a2f0">Public buildings</li><li style="--c:#fff">Roads</li><li style="--c:#53b4d9">Water</li><li style="--c:#2f9484">Wetland</li>
+    </ul>
+  </div>
 </header>
 
 <main id="work">
+  <section class="growth">
+    <canvas id="growth" role="img" aria-label="Animated map of Bozeman. Each dot is a building, appearing in the year it was built, from 1860 to 2026."></canvas>
+    <div class="text">
+      <h2>Bozeman, one building at a time</h2>
+      <p class="year"><output id="year">2026</output></p>
+      <p><span id="count">29,035</span> buildings. Each dot is one that still stands, placed in the year it was built.</p>
+      <p class="links"><button id="play" type="button">Play again</button></p>
+    </div>
+  </section>
+
   <section class="snowline">
     <div class="text">
       <h2>Snowline</h2>
@@ -54,12 +73,12 @@
       <p>A snow map of southwest Montana from every useful Sentinel-2 pass, checked against snow stations on the ground. Free and open source.</p>
       <p class="links"><a class="button" href="https://line.itogeospatial.com/snow/">Open the map</a> <a href="https://line.itogeospatial.com/snow/methods.html">How it works</a> <a href="https://github.com/itogeo/line">Code</a></p>
     </div>
-    <figure><img src="/assets/img/bridgers-oct-3.webp" width="1200" height="1122" loading="lazy" alt="Bozeman and the Bridger Range with almost no snow"><figcaption>October 3</figcaption></figure>
-    <figure><img src="/assets/img/bridgers-oct-16.webp" width="1200" height="1122" loading="lazy" alt="The same area under snow"><figcaption>October 16</figcaption></figure>
+    <figure><img src="/assets/img/crazies-photo.webp" width="1300" height="1084" loading="lazy" alt="Satellite image of the Crazy Mountains under fresh snow"><figcaption>Satellite, October 16</figcaption></figure>
+    <figure><img src="/assets/img/crazies-snow.webp" width="1300" height="1084" loading="lazy" alt="The Snowline map of the same morning, with snow in blue"><figcaption>Snow map, same morning</figcaption></figure>
   </section>
 
   <section class="data4">
-    <img src="/assets/img/valley.webp" width="1500" height="1129" loading="lazy" alt="Satellite image of fields, subdivisions and rivers in the Gallatin Valley">
+    <img src="/assets/img/livingston-map.webp" width="2200" height="1375" loading="lazy" alt="Map of Livingston, Montana, showing every lot, building, road and stream">
     <div class="text">
       <h2>Data4MT</h2>
       <p class="lead">Montana’s public records, in one map.</p>
@@ -88,6 +107,15 @@
     </article>
   </section>
 
+  <section class="services" id="services">
+    <h2>GIS and cartography in Bozeman, Montana</h2>
+    <div><h3>Custom maps</h3><p>Clear maps for reports, websites, public meetings and print.</p></div>
+    <div><h3>Web maps</h3><p>Interactive maps anyone can open in a browser, with no GIS software to buy.</p></div>
+    <div><h3>GIS analysis</h3><p>Answers about land, water, habitat and buildings, with the data and method shown.</p></div>
+    <div><h3>Satellite and public data</h3><p>Imagery, parcels and permits gathered, cleaned and kept up to date for you.</p></div>
+    <p class="links"><a class="button" href="mailto:itogeospatial@gmail.com?subject=Mapping%20project">Ask about a project</a></p>
+  </section>
+
   <section class="partners">
     <h2>Partners</h2>
     <a href="https://www.montana.edu/geospatial/"><img src="/data/partner_logos/MSU_GCF.png" width="1080" height="360" loading="lazy" alt="MSU Geospatial Core Facility"></a>
@@ -102,7 +130,7 @@
     <h2>Have something to map?</h2>
     <p><a class="mail" href="mailto:itogeospatial@gmail.com">itogeospatial@gmail.com</a></p>
     <p class="small">© 2026 Ito Geospatial LLC, Bozeman, Montana. <a href="https://github.com/itogeo">GitHub</a><br>
-    Images: modified Copernicus Sentinel data 2026; NASA Earth Observatory / USGS Landsat; Salmon River by <a href="https://www.flickr.com/photos/treegrow/15206299986/">Katja Schulz</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped.</p>
+    Aerial photo: USGS. Map data: Montana State Library, FEMA USA Structures, county assessor records. Satellite: modified Copernicus Sentinel data 2026; NASA Earth Observatory / USGS Landsat; Salmon River by <a href="https://www.flickr.com/photos/treegrow/15206299986/">Katja Schulz</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped.</p>
   </div>
 </footer>
 
@@ -112,6 +140,55 @@
   const move = () => hero.style.setProperty('--v', swipe.value);
   swipe.addEventListener('input', move);
   move();
+}
+{
+  // Buildings sorted by year: x and y as 16-bit fractions of the frame, then one byte per building for years since 1860.
+  const cv = document.getElementById('growth'), g = cv.getContext('2d'), play = document.getElementById('play');
+  const year = document.getElementById('year'), count = document.getElementById('count');
+  const FIRST = 1860, LAST = 2026, LENGTH = 15000, ASPECT = 1.6468;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let xy, yrs, n = 0, now = LAST, from = 0, raf = 0;
+  const draw = () => {
+    const d = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight;
+    if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
+    g.setTransform(d, 0, 0, d, 0, 0);
+    g.fillStyle = '#14120f'; g.fillRect(0, 0, w, h);
+    if (!n) return;
+    const W = Math.max(w, h * ASPECT), H = W / ASPECT, left = (w - W) * .86, top = (h - H) / 2, r = Math.max(1.5, W / 760);
+    let i = 0;
+    for (const [until, color] of [[now - 40, '#a8957a'], [now - 6, '#f3d9b1'], [now, '#53b4d9']]) {
+      g.fillStyle = color;
+      for (; i < n && FIRST + yrs[i] <= until; i++) g.fillRect(left + xy[2 * i] / 65535 * W, top + xy[2 * i + 1] / 65535 * H, r, r);
+    }
+    year.textContent = Math.floor(now);
+    count.textContent = i.toLocaleString('en-US');
+  };
+  const step = t => {
+    from ||= t;
+    const k = Math.min((t - from) / LENGTH, 1);
+    now = FIRST + (LAST - FIRST) * k ** .75;
+    draw();
+    if (k < 1) raf = requestAnimationFrame(step); else stop();
+  };
+  const stop = () => { cancelAnimationFrame(raf); raf = 0; play.textContent = 'Play again'; };
+  const start = () => { from = 0; raf = requestAnimationFrame(step); play.textContent = 'Stop'; };
+  play.addEventListener('click', () => { if (raf) { stop(); now = LAST; draw(); } else if (n) start(); });
+  new ResizeObserver(() => { if (!raf) draw(); }).observe(cv);
+  const load = new IntersectionObserver(async e => {
+    if (!e.some(x => x.isIntersecting)) return;
+    load.disconnect();
+    try {
+      const r = await fetch('/assets/bozeman-buildings.bin');
+      if (!r.ok) throw new Error(r.status);
+      const b = await r.arrayBuffer();
+      n = b.byteLength / 5; xy = new Uint16Array(b, 0, n * 2); yrs = new Uint8Array(b, n * 4);
+    } catch { document.querySelector('.growth').hidden = true; return; }
+    if (still) return draw();
+    now = FIRST; draw();
+    const seen = new IntersectionObserver(v => { if (v.some(x => x.isIntersecting)) { seen.disconnect(); start(); } }, { threshold: .35 });
+    seen.observe(cv);
+  }, { rootMargin: '800px' });
+  load.observe(cv);
 }
 </script>
 </body>

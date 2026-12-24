@@ -17,14 +17,14 @@ a:hover{text-decoration-thickness:2px}
 .links .button{background:var(--blue);color:var(--earth);padding:12px 22px;font-weight:600;text-decoration:none}
 .links .button:hover{background:var(--earth);color:#fff}
 
-/* Hero: two copies of one scene, the second clipped at the slider */
-.hero{--v:60;--x:calc(var(--v)*1% + 22px - var(--v)*.44px);--w:max(100vw,163svh);position:relative;height:100svh;min-height:560px;overflow:hidden;background:var(--earth);color:#fff}
+/* Hero: a photo, and the same frame as data clipped at the slider */
+.hero{--v:47;--at:.5;--x:calc(var(--v)*1% + 22px - var(--v)*.44px);--w:max(100vw,160svh);position:relative;height:100svh;min-height:560px;overflow:hidden;background:var(--earth);color:#fff}
 .scene{position:absolute;inset:0;overflow:hidden}
-.scene>*{position:absolute;top:50%;left:calc((100vw - var(--w))*.42);width:var(--w);max-width:none;aspect-ratio:2400/1473;transform:translateY(-50%)}
-.snowmap{clip-path:inset(0 0 0 var(--x))}
+.scene>*{position:absolute;top:50%;left:calc((100vw - var(--w))*var(--at));width:var(--w);max-width:none;aspect-ratio:8/5;transform:translateY(-50%)}
+.data{clip-path:inset(0 0 0 var(--x))}
 .places span{position:absolute;font-size:14px;font-weight:600;line-height:1;white-space:nowrap;padding:6px 9px;background:var(--earth);transform:translate(12px,-50%)}
 .places span::before{content:"";position:absolute;left:-16px;top:50%;width:9px;height:9px;margin-top:-5px;border-radius:50%;background:#fff;border:2px solid var(--earth)}
-.shade{position:absolute;inset:0;background:linear-gradient(#14120fe6,#14120fa6 34%,#14120f00 62%)}
+.shade{position:absolute;inset:0;background:linear-gradient(100deg,#14120fd9,#14120f99 32%,#14120f00 56%)}
 .hero input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y;-webkit-appearance:none;appearance:none}
 .hero input::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:100svh}
 .hero input::-moz-range-thumb{width:44px;height:100svh;border:0}
@@ -32,12 +32,26 @@ a:hover{text-decoration-thickness:2px}
 .line::after{content:"";position:absolute;top:62%;left:50%;width:52px;height:52px;border-radius:50%;transform:translate(-50%,-50%);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 52' fill='none' stroke='%2314120f' stroke-width='2.5'%3E%3Cpath d='M20 18l-8 8 8 8M32 18l8 8-8 8'/%3E%3C/svg%3E")}
 .hero input:focus-visible~.line::after{outline:3px solid var(--blue);outline-offset:3px}
 nav{position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:clamp(16px,2.5vw,36px);padding:18px var(--gut);pointer-events:none}
+nav::before{content:"";position:absolute;inset:0 0 -40px;z-index:-1;background:linear-gradient(#14120fe6,#14120f00)}
+nav{z-index:1}
 nav a{pointer-events:auto;text-decoration:none;font-weight:500;padding-block:10px}
 nav a:hover{text-decoration:underline}
 .logo{margin-right:auto;padding:0}
 .logo img{width:92px}
-.hero h1{position:absolute;left:var(--gut);top:clamp(116px,17svh,180px);width:min(13.5em,100% - 2*var(--gut));font-size:clamp(42px,6.6vw,104px);line-height:.95;pointer-events:none}
-.caption{position:absolute;left:0;bottom:0;max-width:100%;padding:14px var(--gut);background:var(--earth);font-size:15px;line-height:1.4;pointer-events:none}
+.hero h1{text-shadow:0 0 28px #14120f;position:absolute;left:var(--gut);top:clamp(116px,20svh,220px);width:min(7.2em,100% - 2*var(--gut));font-size:clamp(42px,5.4vw,92px);line-height:.96;pointer-events:none}
+.caption{position:absolute;inset:auto 0 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 32px;padding:14px var(--gut);background:var(--earth);font-size:15px;line-height:1.4;pointer-events:none}
+.caption ul{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;padding:0;list-style:none}
+.caption li::before{content:"";display:inline-block;width:11px;height:11px;margin-right:7px;background:var(--c)}
+
+/* Bozeman by year built */
+.growth{position:relative;background:var(--earth);color:#fff}
+.growth canvas{display:block;width:100%;height:100svh;min-height:600px}
+.growth .text{position:absolute;left:0;top:0;bottom:0;width:min(470px,100%);padding:clamp(40px,6vw,96px) var(--gut);align-content:end;gap:16px;pointer-events:none;background:linear-gradient(90deg,#14120f 62%,#14120f00)}
+.growth h2{font-size:clamp(34px,3.4vw,54px)}
+.growth .links{pointer-events:auto}
+.year{font-size:clamp(88px,11vw,176px);font-weight:600;line-height:.85;letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:var(--blue)}
+.growth button{font:600 17px/1.5 "Host Grotesk",system-ui,sans-serif;color:var(--earth);background:#fff;border:0;padding:10px 22px;min-width:130px;cursor:pointer}
+.growth button:hover{background:var(--blue)}
 
 /* Snowline */
 .snowline{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.15fr)}
@@ -64,6 +78,14 @@ figcaption{position:absolute;left:0;bottom:0;padding:10px 16px;background:#fff;f
 .more h2{font-size:clamp(30px,3.2vw,52px)}
 .more p{max-width:46ch}
 
+/* Services */
+.services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px clamp(24px,3vw,48px);padding:clamp(56px,7vw,112px) var(--gut);background:var(--blue)}
+.services h2{grid-column:1/-1;font-size:clamp(38px,5vw,80px);max-width:12em}
+.services h3{margin:0 0 8px;font-size:22px;line-height:1.2;letter-spacing:-.015em}
+.services .links{grid-column:1/-1}
+.services .button{background:var(--earth);color:#fff}
+.services .button:hover{background:#fff;color:var(--earth)}
+
 /* Partners */
 .partners{display:grid;grid-template-columns:1fr repeat(3,minmax(0,220px));align-items:center;gap:32px clamp(28px,5vw,80px);padding:clamp(48px,6vw,96px) var(--gut)}
 .partners h2{font-size:clamp(30px,3.2vw,52px)}
@@ -81,6 +103,10 @@ footer h1,footer h2{font-size:clamp(42px,6.6vw,104px)}
 .small{margin-top:28px;font-size:14px}
 
 @media(max-width:960px){
+  .services{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .growth{display:flex;flex-direction:column-reverse}
+  .growth canvas{height:62svh;min-height:380px}
+  .growth .text{position:static;width:auto;padding:44px var(--gut) 20px;background:none}
   .snowline{grid-template-columns:repeat(2,minmax(0,1fr))}
   .snowline .text{grid-column:1/-1}
   figure img{min-height:0;aspect-ratio:4/5}
@@ -89,7 +115,14 @@ footer h1,footer h2{font-size:clamp(42px,6.6vw,104px)}
 }
 @media(max-width:640px){
   .logo img{width:72px}
-  .places span:nth-child(n+3){display:none}
+  .hero{--at:.5}
+  .hero h1{top:104px}
+  .shade{background:linear-gradient(#14120fe6,#14120f99 34%,#14120f00 56%)}
+  .caption{font-size:14px;padding-block:12px}
+  .caption ul{gap:2px 14px}
+  .places span:nth-child(n+2){display:none}
+  .services{grid-template-columns:minmax(0,1fr);gap:24px}
+  figcaption{padding:8px 10px;font-size:14px}
   .data4>img{height:62svh}
   .data4 .text{position:static;width:auto;padding:36px var(--gut)}
   .more{grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(400px,64svh)}
