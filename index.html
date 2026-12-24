@@ -44,7 +44,7 @@
     <a href="#work">Work</a>
     <a class="reach" href="#contact">Contact</a>
   </nav>
-  <h1>Maps and data tools by Ian Van Dusen</h1>
+  <h1>Maps and data tools by Ian Van Dusen<span class="where">Mapping studio in Bozeman, Montana</span></h1>
   <div class="tools">
     <button id="in" type="button" aria-label="Zoom in">+</button>
     <button id="out" type="button" aria-label="Zoom out">−</button>
@@ -57,23 +57,33 @@
   </aside>
   <div class="caption">
     <div class="views" role="group" aria-label="Choose what the map shows">
-      <button type="button" data-view="all" aria-pressed="true">Everything on</button>
-      <button type="button" data-view="build" aria-pressed="false">Where is it hard to build?</button>
-      <button type="button" data-view="farm" aria-pressed="false">What is the land good for?</button>
-      <button type="button" data-view="protect" aria-pressed="false">What is protected?</button>
-      <button type="button" data-view="wild" aria-pressed="false">What lives here?</button>
-      <button type="button" data-view="built" aria-pressed="false">What is built here?</button>
+      <button type="button" data-view="all" aria-pressed="true">Everything</button>
+      <button type="button" data-view="build" aria-pressed="false">Hard to build on</button>
+      <button type="button" data-view="farm" aria-pressed="false">Farmland</button>
+      <button type="button" data-view="protect" aria-pressed="false">Protected</button>
+      <button type="button" data-view="wild" aria-pressed="false">Wildlife</button>
+      <button type="button" data-view="built" aria-pressed="false">Buildings</button>
     </div>
     <ul id="key"></ul>
     <p>Ennis, Montana. Drag, zoom, or click anything. <a href="#sources">Sources</a></p>
   </div>
 </header>
 
-<main id="work">
+<main>
+  <section class="intro" aria-label="What I do">
+    <p>I turn complex geospatial challenges into tools anyone can use. Whether you’re mapping flood risk, tracking infrastructure, or analyzing satellite imagery, I build solutions your team can run independently, with documentation that actually makes sense.</p>
+    <div>
+      <article><h2>Mapping &amp; remote sensing</h2><p>Satellite imagery, lidar, elevation models. Interactive maps your whole team can use.</p></article>
+      <article><h2>Priority &amp; suitability analysis</h2><p>Rank parcels, sites, or risks with transparent, repeatable spatial scoring.</p></article>
+      <article><h2>GIS for small teams</h2><p>Professional-grade pipelines sized for small teams. No dedicated GIS department needed.</p></article>
+    </div>
+  </section>
+
+  <div id="work">
   <section class="snowline" id="snow">
     <div class="text">
       <h2>Snowline</h2>
-      <p class="lead">This week’s snow, from satellites and stations on the ground.</p>
+      <p class="lead">Daily Montana snow cover from Sentinel-2 and SNOTEL. Here are the last three weeks.</p>
       <div class="live-only">
         <div id="snow-facts"></div>
       </div>
@@ -86,8 +96,8 @@
       <div class="tools live-only"><button id="snow-in" type="button" aria-label="Zoom in">+</button><button id="snow-out" type="button" aria-label="Zoom out">−</button></div>
       <div class="days live-only">
         <p><b id="snow-date"></b> <span id="snow-spot" aria-live="polite">Click a station for its numbers.</span></p>
-        <input id="snow-day" type="range" min="0" max="6" value="6" step="1" aria-label="Day">
-        <ul class="key"><li style="--c:#cde8f5">Snow</li><li style="--c:#6d6f76">Cloud</li><li class="dot" style="--c:#14120f">Depth in inches</li><li class="dot" style="--c:#ffd23f">New snow since the first day</li><li style="--c:#ff8a5c">Gusts of 25 mph or more</li></ul>
+        <input id="snow-day" type="range" min="0" max="20" value="20" step="1" aria-label="Day">
+        <ul class="key"><li style="--c:#cde8f5">Snow</li><li style="--c:#6d6f76">Cloud or not seen</li><li class="dot" style="--c:#14120f">Depth in inches</li><li class="dot" style="--c:#ffd23f" id="snow-since">Deeper than three weeks ago</li><li style="--c:#ff8a5c">Gusts of 25 mph or more, last 7 days only</li></ul>
         <p id="snow-pass"></p>
       </div>
     </div>
@@ -122,29 +132,29 @@
     <article class="tall">
       <img src="/assets/img/bozeman-creek.webp" width="1100" height="1482" loading="lazy" alt="Satellite image of Bozeman and the forested canyons south of it">
       <div><h2>Gallatin Continuity</h2>
-      <p>One creek, from the mountains through town.</p>
+      <p>Habitat and hydrologic continuity across the Gallatin Valley, with the Gallatin Watershed Council.</p>
       <p class="links"><a href="https://gwc.itogeospatial.com">Open the map</a> <a href="https://github.com/itogeo/gallatin_continuity">Code</a></p></div>
     </article>
     <article>
       <img src="/assets/img/great-falls.webp" width="1300" height="1000" loading="lazy" alt="Satellite image of strip farming around Great Falls, Montana">
       <div><h2>Montana airports</h2>
-      <p>What airports bring to the state’s economy.</p>
+      <p>Statewide airport economics with Zenith Economics and MSU: passenger counts, capital investments, workforce trends.</p>
       <p class="links"><a href="https://storymaps.arcgis.com/stories/534906760ca243e0b4aee889878dd74f">Open the story</a></p></div>
     </article>
     <article id="salmon">
       <img src="/assets/img/salmon.webp" width="1300" height="975" loading="lazy" alt="The Salmon River near Stanley, Idaho">
       <div><h2>Salmon River permits</h2>
-      <p>An email when a river date opened up. Not running now.</p></div>
+      <p>Watched Recreation.gov for cancellations on the Four Rivers permits and emailed you when a date opened up. Not running now.</p></div>
     </article>
   </section>
-
+  </div>
 </main>
 
 <footer class="contact" id="contact">
   <img src="/assets/img/ian.webp" width="900" height="1022" loading="lazy" alt="Ian Van Dusen">
   <div class="text" id="about">
     <h2>Ian Van Dusen</h2>
-    <p class="lead">I make maps and data tools in Bozeman, Montana. GIS, cartography, satellite imagery, and the code behind them.</p>
+    <p class="lead">Interested in working together, collaborating on a project, or just want to say hello? Get in touch. Cheers.</p>
     <p><a class="mail" href="mailto:itogeospatial@gmail.com">itogeospatial@gmail.com</a></p>
     <p class="links"><a class="button" href="mailto:itogeospatial@gmail.com?subject=Hello%20Ian">Email me</a> <button id="copy" type="button">Copy address</button> <a href="https://github.com/itogeo">GitHub</a></p>
     <p class="with">Work with <a href="https://www.montana.edu/geospatial/">MSU Geospatial Core Facility</a>, <a href="https://www.zenithecon.com/">Zenith Economics</a>, <a href="https://www.gvlt.org/">Gallatin Valley Land Trust</a> and Gallatin Watershed Council.</p>

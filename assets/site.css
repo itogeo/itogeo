@@ -27,6 +27,7 @@ a:hover{text-decoration-thickness:2px}
 .maplibregl-cooperative-gesture-screen{font:600 20px/1.4 "Host Grotesk",system-ui,sans-serif!important;background:#14120fb3!important}
 .data{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x))}
 .shade{position:absolute;inset:0;background:radial-gradient(ellipse 46% 44% at 14% 32%,#14120fd9,#14120f8c 55%,#14120f00);pointer-events:none}
+.hero .where{display:block;margin-top:.9em;font-size:clamp(18px,1.6vw,24px);font-weight:500;line-height:1.25;letter-spacing:-.01em}
 .shade,.hero h1{transition:opacity .4s}
 .exploring .shade,.exploring h1{opacity:0}
 #pin{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--earth);pointer-events:none}
@@ -59,6 +60,13 @@ nav a:hover{text-decoration:underline}
 #key{display:flex;flex-wrap:wrap;gap:3px 18px;margin:0;padding:0;list-style:none}
 #key li::before{content:"";display:inline-block;width:11px;height:11px;margin-right:7px;background:var(--c)}
 
+/* What I do, in three short pieces */
+.intro{padding:clamp(56px,7vw,120px) var(--gut);display:grid;gap:clamp(40px,5vw,80px)}
+.intro>p{font-size:clamp(24px,2.9vw,44px);line-height:1.2;letter-spacing:-.02em;max-width:30em;text-wrap:pretty}
+.intro>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(28px,4vw,72px)}
+.intro h2{font-size:clamp(22px,1.9vw,28px);line-height:1.1;margin-bottom:12px}
+.intro div p{font-size:18px;max-width:30em}
+
 /* Bozeman by year built */
 .growth{position:relative;background:var(--earth);color:#fff}
 .growth canvas{display:block;width:100%;height:100svh;min-height:600px}
@@ -77,9 +85,6 @@ nav a:hover{text-decoration:underline}
 #snow-facts{display:flex;flex-wrap:wrap;gap:14px 28px}
 #snow-facts p{font-size:14px;line-height:1.3;max-width:11em}
 #snow-facts b{display:block;font-size:clamp(30px,2.8vw,42px);line-height:1.1;letter-spacing:-.03em}
-#snow-since{margin:22px 0 6px;font-size:17px}
-#snow-top{margin:0;padding:0;list-style:none;font-size:15px}
-#snow-top li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;padding:6px 0;border-top:1px solid #dcdad5}
 .note{font-size:14px}
 .snowmap{display:flex;flex-direction:column;position:relative;min-height:min(100svh,860px);background:#23282b;color:#fff;overflow:hidden}
 .snowmap>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -162,6 +167,7 @@ nav .reach:hover{background:#fff;text-decoration:none}
   figure img{min-height:0;aspect-ratio:4/5}
 }
 @media(max-width:640px){
+  .intro>div{grid-template-columns:minmax(0,1fr)}
   .contact{grid-template-columns:minmax(0,1fr)}
   .contact>img{max-height:420px}
   .contact>.text{padding:40px var(--gut)}
