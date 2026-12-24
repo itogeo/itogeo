@@ -21,7 +21,6 @@ const LAYERS = [
   src('winter', 'winter', 'fill', { 'fill-color': ['match', ['get', 'k'], 'elk', '#d9895b', '#e0c25e'], 'fill-opacity': .3 }),
   src('soils', 'soils', 'fill', { 'fill-color': ['match', ['get', 'k'], 'p', '#e0a63f', '#8f6b3c'], 'fill-opacity': .5 }),
   src('public', 'public', 'fill', { 'fill-color': '#b9a06a', 'fill-opacity': .2 }),
-  src('easements', 'easements', 'fill', { 'fill-color': '#e58fb0', 'fill-opacity': .16 }),
   src('fields', 'fields', 'fill', { 'fill-color': ['match', ['get', 't'], 'P', '#b5cf4e', 'S', '#93b547', '#6f9440'], 'fill-opacity': .62 }),
   src('fields-edge', 'fields', 'line', { 'line-color': '#d7ea85', 'line-opacity': .5, 'line-width': 1 }),
   src('flood', 'flood', 'fill', { 'fill-color': '#5d86e8', 'fill-opacity': .2 }),
@@ -32,7 +31,6 @@ const LAYERS = [
   src('parcels', 'parcels', 'line', { 'line-color': '#fff', 'line-opacity': ['interpolate', ['linear'], ['zoom'], 11, .12, 14, .36], 'line-width': wide(.3, .8, 1.6) }),
   src('parcels-hit', 'parcels', 'fill', { 'fill-color': '#000', 'fill-opacity': 0 }),
   src('public-edge', 'public', 'line', { 'line-color': '#e2cd98', 'line-opacity': .7, 'line-width': 1.2 }),
-  src('easements-edge', 'easements', 'line', { 'line-color': '#f0a5c1', 'line-width': 1.6, 'line-dasharray': [3, 2] }),
   src('roads-case', 'roads', 'line', { 'line-color': '#101314', 'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 11, ['match', ['get', 'c'], 'main', 3, 1], 14, ['match', ['get', 'c'], 'main', 8, 3.4], 17, ['match', ['get', 'c'], 'main', 26, 13]] }, { layout: { 'line-cap': 'round', 'line-join': 'round' } }),
   src('roads', 'roads', 'line', { 'line-color': ['match', ['get', 'c'], 'main', '#fff', '#c9cecb'], 'line-width': ['interpolate', ['exponential', 1.6], ['zoom'], 11, ['match', ['get', 'c'], 'main', 1.8, .5], 14, ['match', ['get', 'c'], 'main', 4.6, 1.5], 17, ['match', ['get', 'c'], 'main', 18, 8]] }, { layout: { 'line-cap': 'round', 'line-join': 'round' } }),
   src('power', 'power', 'line', { 'line-color': '#ff6f61', 'line-width': 1.8, 'line-dasharray': [5, 2] }),
@@ -48,15 +46,15 @@ const LAYERS = [
 const KEY = {
   fields: ['Farm fields', '#93b547'], buildings: ['Homes and buildings', '#f3d9b1'], business: ['Businesses', '#ee8a5f'], school: ['Schools', '#ffd23f'], civic: ['Public buildings', '#c9a2f0'],
   parcels: ['Property lines', '#8d9294'], roads: ['Roads', '#fff'], power: ['Power lines', '#ff6f61'], water: ['Water', BLUE], wetlands: ['Wetland', '#37a08a'], riverside: ['Riverside woods', '#5b8a45'],
-  flood: ['Flood zone', '#5d86e8'], public: ['Public land', '#b9a06a'], easements: ['Conservation easements', '#e58fb0'], rights: ['Water rights', '#9be3ff'],
+  flood: ['Flood zone', '#5d86e8'], public: ['Public land', '#b9a06a'], rights: ['Water rights', '#9be3ff'],
   prime: ['Prime farmland', '#e0a63f'], other: ['Other important farmland', '#8f6b3c'], elk: ['Elk winter range', '#d9895b'], deer: ['Mule deer winter range', '#e0c25e'], fishing: ['Fishing access', '#ff9d5c'],
 };
 const BASE = ['contours', 'streams', 'water', 'roads', 'roads-case', 'n-water', 'n-roads', 'n-contours', 'parcels-hit'];
 const VIEWS = {
-  all: { show: LAYERS.map(l => l.id).filter(id => !['winter', 'soils'].includes(id)), key: ['fields', 'buildings', 'business', 'school', 'civic', 'parcels', 'roads', 'power', 'water', 'wetlands', 'flood', 'public', 'easements', 'fishing', 'rights'] },
+  all: { show: LAYERS.map(l => l.id).filter(id => !['winter', 'soils'].includes(id)), key: ['fields', 'buildings', 'business', 'school', 'civic', 'parcels', 'roads', 'power', 'water', 'wetlands', 'flood', 'public', 'fishing', 'rights'] },
   build: { show: ['flood', 'wetlands', 'parcels', 'buildings'], key: ['flood', 'wetlands', 'riverside', 'water'], strong: { flood: .5 } },
   farm: { show: ['soils', 'fields-edge', 'fields', 'rights'], key: ['fields', 'prime', 'other', 'rights', 'water'] },
-  protect: { show: ['public', 'public-edge', 'easements', 'easements-edge', 'fishing', 'n-fishing'], key: ['public', 'easements', 'fishing', 'water'], strong: { public: .42, easements: .45 } },
+  protect: { show: ['public', 'public-edge', 'fishing', 'n-fishing'], key: ['public', 'fishing', 'water'], strong: { public: .42 } },
   wild: { show: ['winter', 'wetlands', 'buildings'], key: ['elk', 'deer', 'wetlands', 'riverside', 'water'] },
   built: { show: ['buildings', 'parcels', 'power', 'spots'], key: ['buildings', 'business', 'school', 'civic', 'parcels', 'roads', 'power'] },
 };
@@ -97,7 +95,7 @@ const buttons = [...document.querySelectorAll('[data-view]')], key = document.ge
 const choose = name => {
   const v = VIEWS[name], on = new Set([...BASE, ...v.show]);
   for (const l of LAYERS) data.setLayoutProperty(l.id, 'visibility', on.has(l.id) ? 'visible' : 'none');
-  for (const id of ['flood', 'public', 'easements']) data.setPaintProperty(id, 'fill-opacity', v.strong?.[id] ?? LAYERS.find(l => l.id === id).paint['fill-opacity']);
+  for (const id of ['flood', 'public']) data.setPaintProperty(id, 'fill-opacity', v.strong?.[id] ?? LAYERS.find(l => l.id === id).paint['fill-opacity']);
   for (const b of buttons) b.setAttribute('aria-pressed', b.dataset.view === name);
   key.replaceChildren(...v.key.map(k => { const li = document.createElement('li'); li.textContent = KEY[k][0]; li.style.setProperty('--c', KEY[k][1]); return li; }));
   info.hidden = true;
@@ -121,17 +119,16 @@ const SAY = {
   streams: p => [p.name || p.kind, [p.name && lower(p.kind)]],
   fields: p => ['Farm field', [lower(p.kind), acres(p)]],
   soils: p => [p.kind, [p.soil]],
-  wetlands: p => [p.kind, [acres(p)]],
+  wetlands: p => [p.kind === 'Riparian' ? 'Riverside woods and brush' : p.kind, [acres(p)]],
   flood: p => ['Flood zone ' + p.zone, [lower(p.kind)]],
   winter: p => [p.kind, []],
-  easements: p => ['Conservation easement', [p.holder, acres(p), p.year]],
   public: p => ['Public land', [p.owner, acres(p)]],
   'parcels-hit': p => ['Property', [acres(p), p.type && p.type.toLowerCase(), p.sub, p.farm && `farm use: ${p.farm}`]],
 };
 const list = info.querySelector('ul');
 const ask = e => {
   const { x, y } = data.project(e.lngLat), seen = new Set(), rows = [];
-  const found = data.queryRenderedFeatures([[x - 4, y - 4], [x + 4, y + 4]], { layers: Object.keys(SAY).filter(id => !['fields', 'soils', 'wetlands', 'flood', 'winter', 'easements', 'public', 'parcels-hit', 'buildings', 'water', 'fishing'].includes(id)) })
+  const found = data.queryRenderedFeatures([[x - 4, y - 4], [x + 4, y + 4]], { layers: Object.keys(SAY).filter(id => !['fields', 'soils', 'wetlands', 'flood', 'winter', 'public', 'parcels-hit', 'buildings', 'water', 'fishing'].includes(id)) })
     .concat(data.queryRenderedFeatures([x, y], { layers: Object.keys(SAY) }));
   for (const id of Object.keys(SAY)) {
     const f = found.find(f => f.layer.id === id);

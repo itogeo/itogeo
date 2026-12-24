@@ -66,7 +66,7 @@
       <button type="button" data-view="built" aria-pressed="false">What is built here?</button>
     </div>
     <ul id="key"></ul>
-    <p>Ennis, Montana. Drag the map, zoom in, or click anything.</p>
+    <p>Ennis, Montana. Drag the map, zoom in, or click anything. <a href="#sources">Sources</a></p>
   </div>
 </header>
 
@@ -92,12 +92,12 @@
     <figure><img src="/assets/img/crazies-snow.webp" width="1300" height="1084" loading="lazy" alt="The Snowline map of the same morning, with snow in blue"><figcaption>Snow map, same morning</figcaption></figure>
   </section>
 
-  <section class="data4">
+  <section class="data4" id="data4">
     <img src="/assets/img/livingston-map.webp" width="2200" height="1375" loading="lazy" alt="Map of Livingston, Montana, showing every lot, building, road and stream">
     <div class="text">
       <h2>Data4MT</h2>
       <p class="lead">Montana’s public records, in one map.</p>
-      <p>Parcels, permits, zoning, conservation easements and water rights, matched to the land they describe. By invitation for now.</p>
+      <p>The map at the top of this page is a sample. Data4MT brings parcels, permits, zoning and water rights together, matched to the land they describe. By invitation for now.</p>
       <p class="links"><a class="button" href="mailto:itogeospatial@gmail.com?subject=Data4MT%20access">Ask for access</a></p>
     </div>
   </section>
@@ -144,8 +144,14 @@
   <div>
     <h2>Have something to map?</h2>
     <p><a class="mail" href="mailto:itogeospatial@gmail.com">itogeospatial@gmail.com</a></p>
-    <p class="small">© 2026 Ito Geospatial LLC, Bozeman, Montana. <a href="https://github.com/itogeo">GitHub</a><br>
-    Aerial photo: USGS. Map data: Montana State Library, DNRC and FWP, Madison County, FEMA, NRCS and USGS, county assessor records. Satellite: modified Copernicus Sentinel data 2026; NASA Earth Observatory / USGS Landsat; Salmon River by <a href="https://www.flickr.com/photos/treegrow/15206299986/">Katja Schulz</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped.</p>
+    <p class="small">© 2026 Ito Geospatial LLC, Bozeman, Montana. <a href="https://github.com/itogeo">GitHub</a></p>
+    <details class="small" id="sources">
+      <summary>Data sources and licenses</summary>
+      <p>Aerial photo: USDA and USGS, The National Map. Elevation: USGS 3DEP. Property lines, public land, roads, addresses, streams and soils: Montana State Library, with NRCS soils and Montana Department of Revenue records. Farm fields: Montana DNRC and the University of Montana Climate Office. Water rights and flood zones: Montana DNRC. Winter range and fishing access: Montana Fish, Wildlife &amp; Parks. Wetland: U.S. Fish and Wildlife Service. Power lines, bridges, dams and the river gauge: federal inventories.</p>
+      <p>Building outlines: Oak Ridge National Laboratory and FEMA, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, recolored. Bozeman building years: Montana Department of Revenue. Some of those positions come from <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> and Microsoft through the <a href="https://overturemaps.org">Overture Maps Foundation</a>, under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>, and the <a href="/assets/bozeman-buildings.bin" download>position file</a> is offered under the same license.</p>
+      <p>Satellite images contain modified Copernicus Sentinel data 2026, and NASA Earth Observatory / USGS Landsat images. Salmon River photo by <a href="https://www.flickr.com/photos/treegrow/15206299986/">Katja Schulz</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped. Map software: <a href="/assets/maplibre/LICENSE.txt">MapLibre</a>. Typeface: <a href="/assets/fonts/OFL.txt">Host Grotesk</a>.</p>
+      <p>These maps are for information only. They are not a legal survey and are not suitable for legal, engineering or surveying use. The agencies named here do not endorse this site.</p>
+    </details>
   </div>
 </footer>
 
@@ -163,7 +169,12 @@
   move(47);
 }
 {
-  // Buildings sorted by year: x and y as 16-bit fractions of the frame, then one byte per building for years since 1860.
+  // Opening the sources link opens the panel too
+  const sources = document.getElementById('sources');
+  document.querySelector('a[href="#sources"]').addEventListener('click', () => { sources.open = true; });
+}
+{
+  // Building positions under ODbL 1.0, see Data sources. Buildings sorted by year: x and y as 16-bit fractions of the frame, then one byte per building for years since 1860.
   const cv = document.getElementById('growth'), g = cv.getContext('2d'), play = document.getElementById('play');
   const year = document.getElementById('year'), count = document.getElementById('count');
   const FIRST = 1860, LAST = 2026, LENGTH = 15000, ASPECT = 1.6468;

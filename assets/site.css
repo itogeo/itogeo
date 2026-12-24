@@ -147,3 +147,7 @@ footer h1,footer h2{font-size:clamp(42px,6.6vw,104px)}
   .more .tall{grid-row:auto}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+details.small{margin-top:0;max-width:80ch}
+details.small p{margin-top:10px}
+summary{cursor:pointer;padding-block:10px;font-weight:600}
