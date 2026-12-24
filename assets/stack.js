@@ -6,7 +6,7 @@ const record = document.querySelector('.record'), layers = [stack.querySelector(
 
 for (const s of SHEETS) {
   const img = new Image(1400, 1400);
-  img.src = `/assets/img/stack-${s.id}.webp`; img.alt = ''; stack.append(img); layers.push(img);
+  img.loading = 'lazy'; img.src = `/assets/img/stack-${s.id}.webp`; img.alt = ''; stack.append(img); layers.push(img);
 }
 const buttons = SHEETS.map((s, i) => {
   const li = document.createElement('li'), b = document.createElement('button'), n = document.createElement('b'), from = document.createElement('span');

@@ -37,6 +37,7 @@
     <div class="map" id="data-map"></div>
   </div>
   <div id="pin" hidden></div>
+  <button id="dig" type="button">What’s below the surface here?</button>
   <div class="line"><button id="swipe" type="button" role="slider" aria-label="Slide between the aerial photo and the map" aria-valuemin="0" aria-valuemax="100" aria-valuenow="47"></button></div>
 
   <nav aria-label="Main">
@@ -52,19 +53,23 @@
   </div>
   <aside id="info" aria-live="polite" hidden>
     <button type="button" aria-label="Close">×</button>
-    <h2>At this spot</h2>
-    <ul></ul>
+    <h2>Everything here</h2>
+    <p id="info-count"></p>
+    <div id="info-body"></div>
   </aside>
   <div class="caption">
     <div class="views" role="group" aria-label="Choose what the map shows">
       <button type="button" data-view="all" aria-pressed="true">Everything</button>
-      <button type="button" data-view="crops" aria-pressed="false">Crops</button>
-      <button type="button" data-view="soil" aria-pressed="false">Soil</button>
+      <button type="button" data-view="nature" aria-pressed="false">Nature</button>
+      <button type="button" data-view="farms" aria-pressed="false">Farms</button>
       <button type="button" data-view="water" aria-pressed="false">Water</button>
-      <button type="button" data-view="built" aria-pressed="false">Town</button>
+      <button type="button" data-view="zoning" aria-pressed="false">Zoning</button>
+      <button type="button" data-view="schools" aria-pressed="false">Schools</button>
+      <button type="button" data-view="infra" aria-pressed="false">Infrastructure</button>
+      <button type="button" data-view="under" aria-pressed="false">Underground</button>
     </div>
     <ul id="key"></ul>
-    <p>Farms around Manhattan, Montana. Drag, zoom, or click a field. <a href="#sources">Sources</a></p>
+    <p>Manhattan, Montana. Click anywhere to dig down. I collect and host this data, and can do it for your area. <a href="#sources">Sources</a></p>
   </div>
 </header>
 
@@ -72,9 +77,9 @@
   <section class="intro" aria-label="What I do">
     <p>I turn complex geospatial challenges into tools anyone can use. Whether you’re mapping flood risk, tracking infrastructure, or analyzing satellite imagery, I build solutions your team can run independently, with documentation that actually makes sense.</p>
     <div>
-      <article><h2>Mapping &amp; remote sensing</h2><p>Satellite imagery, lidar, elevation models. Interactive maps your whole team can use.</p></article>
-      <article><h2>Priority &amp; suitability analysis</h2><p>Rank parcels, sites, or risks with transparent, repeatable spatial scoring.</p></article>
-      <article><h2>GIS for small teams</h2><p>Professional-grade pipelines sized for small teams. No dedicated GIS department needed.</p></article>
+      <article><h2>Custom mapping</h2><p>Satellite imagery, lidar, elevation models. Interactive maps your whole team can use.</p><p><a href="#snow">See Snowline</a></p></article>
+      <article><h2>Research projects</h2><p>Land, water, wildlife and local economies. Rank parcels, sites, or risks with transparent, repeatable spatial scoring.</p><p><a href="#more">See the studies</a></p></article>
+      <article><h2>Data projects</h2><p>I find, collect, clean and host the data. Professional-grade pipelines sized for small teams. No dedicated GIS department needed.</p><p><a href="#data4">See Data4MT</a></p></article>
     </div>
   </section>
 
@@ -134,7 +139,7 @@
     </div>
   </section>
 
-  <section class="more" aria-label="More work">
+  <section class="more" id="more" aria-label="More work">
     <article class="tall">
       <img src="/assets/img/bozeman-creek.webp" width="1100" height="1482" loading="lazy" alt="Satellite image of Bozeman and the forested canyons south of it">
       <div><h2>Gallatin Continuity</h2>
@@ -169,7 +174,7 @@
     <p class="small">© 2026 Ito Geospatial LLC</p>
     <details class="small" id="sources">
       <summary>Data sources and licenses</summary>
-      <p>Aerial photo: USDA and USGS, The National Map. Elevation: USGS 3DEP and SRTM, partly through Mapzen terrain tiles on AWS. Property lines, roads, streams and soils: Montana State Library, with NRCS soils and Montana Department of Revenue records. Farm fields: Montana Statewide Irrigation Dataset, Montana DNRC. Crops: USDA NASS Cropland Data Layer 2025, an estimate from satellite images, so some fields will be wrong. Water rights and flood zones: Montana DNRC. Fishing access: Montana Fish, Wildlife &amp; Parks. Wetland: U.S. Fish and Wildlife Service. Power lines, bridges, dams and the river gauge: federal inventories.</p>
+      <p>Aerial photo: USDA and USGS, The National Map. Elevation: USGS 3DEP and SRTM, partly through Mapzen terrain tiles on AWS. Property lines, roads, streams and soils: Montana State Library, with NRCS soils and Montana Department of Revenue records. Farm fields: Montana Statewide Irrigation Dataset, Montana DNRC. Crops: USDA NASS Cropland Data Layer 2025, an estimate from satellite images, so some fields will be wrong. Water rights and flood zones: Montana DNRC. Wildlife ranges, fish and fishing access: Montana Fish, Wildlife &amp; Parks; ranges are broad, not sightings. Wells and drillers’ logs: Montana Bureau of Mines and Geology, Ground Water Information Center, June 2026, only wells with a measured position. Rock units: USGS State Geologic Map Compilation. Groundwater, river movement zones, septic and sewer: Gallatin County. Zoning: Town of Manhattan, City of Belgrade and Gallatin County maps. Schools: National Center for Education Statistics. Traffic: Federal Highway Administration. Wetland: U.S. Fish and Wildlife Service. Power lines, bridges, dams and the river gauge: federal inventories.</p>
       <p>Data4MT sheets, collected to December 2026: City of Bozeman zoning, permits and planning files, and the Gallatin County recorder’s index. Building outlines: Oak Ridge National Laboratory and FEMA, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, recolored. Bozeman building years: Montana Department of Revenue. Some of those positions come from <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> and Microsoft through the <a href="https://overturemaps.org">Overture Maps Foundation</a>, under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>, and the <a href="/assets/bozeman-buildings.bin" download>position file</a> is offered under the same license.</p>
       <p>Snow depth: USDA NRCS SNOTEL. Wind: Montana Mesonet and other stations listed on Snowline. Satellite images contain modified Copernicus Sentinel data 2026, and NASA Earth Observatory / USGS Landsat images. Salmon River photo by <a href="https://www.flickr.com/photos/treegrow/15206299986/">Katja Schulz</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped. Map software: <a href="/assets/maplibre/LICENSE.txt">MapLibre</a>. Typeface: <a href="/assets/fonts/OFL.txt">Host Grotesk</a>.</p>
       <p>These maps are for information only. They are not a legal survey and are not suitable for legal, engineering or surveying use. The agencies named here do not endorse this site.</p>
@@ -200,7 +205,7 @@
 }
 {
   // Snowline's live map loads only when the reader gets near it
-  const near = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { near.disconnect(); import('/assets/snow.js'); } }, { rootMargin: '900px' });
+  const near = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { near.disconnect(); import('/assets/snow.js'); } }, { rootMargin: '300px' });
   near.observe(document.getElementById('snow'));
 }
 {
