@@ -26,8 +26,7 @@ a:hover{text-decoration-thickness:2px}
 .map canvas{outline-offset:-4px}
 .maplibregl-cooperative-gesture-screen{font:600 20px/1.4 "Host Grotesk",system-ui,sans-serif!important;background:#14120fb3!important}
 .data{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x))}
-.shade{position:absolute;inset:0;background:radial-gradient(ellipse 46% 44% at 14% 32%,#14120fd9,#14120f8c 55%,#14120f00);pointer-events:none}
-.hero .where{display:block;margin-top:.9em;font-size:clamp(18px,1.6vw,24px);font-weight:500;line-height:1.25;letter-spacing:-.01em}
+.shade{position:absolute;inset:0;background:radial-gradient(ellipse 46% 44% at 14% 32%,#14120fa6,#14120f5c 55%,#14120f00);pointer-events:none}
 .shade,.hero h1{transition:opacity .4s}
 .exploring .shade,.exploring h1{opacity:0}
 #pin{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--earth);pointer-events:none}
@@ -105,11 +104,26 @@ figure{position:relative}
 figure img{width:100%;height:100%;min-height:min(78svh,720px);object-fit:cover}
 figcaption{position:absolute;left:0;bottom:0;padding:10px 16px;background:#fff;font-weight:600}
 
-/* Data4 */
-.data4{position:relative;background:var(--earth)}
-.data4>img{width:100%;height:min(100svh,900px);object-fit:cover}
-.data4 .text{position:absolute;right:0;bottom:0;width:min(480px,100%);padding:clamp(28px,4vw,56px);background:var(--earth);color:#fff}
+/* Data4: a stack of record sheets that becomes one map */
+.data4{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);background:var(--earth);color:#fff;overflow:hidden}
+.data4 .text{padding:40px var(--gut);align-content:center;gap:16px}
 .data4 .button:hover{background:#fff;color:var(--earth)}
+.data4 .links span{font-size:15px}
+#sheets{margin:0;padding:0;list-style:none}
+#sheets button{display:block;width:100%;padding:7px 0 7px 16px;border:0;border-left:6px solid var(--c);margin-bottom:3px;background:none;color:#fff;font:400 14px/1.35 "Host Grotesk",system-ui,sans-serif;text-align:left;cursor:pointer}
+#sheets b{display:block;font-size:18px;font-weight:600}
+#sheets button:hover{background:#2a2722}
+#sheets [aria-pressed=true]{background:#35322d}
+.stage{position:relative;display:flex;flex-direction:column;min-height:min(100svh,880px);perspective:2600px}
+.stack{position:relative;width:min(86%,78svh,700px);aspect-ratio:1;margin:auto;transform-style:preserve-3d;transform:rotateX(62deg) rotateZ(-42deg) scale(.74)}
+.stack img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .4s;outline:1px solid #ffffff59}
+.record{transition:opacity .4s}
+.record.gone{opacity:0;pointer-events:none}
+.record{position:absolute;left:0;bottom:74px;width:min(380px,100% - 2*var(--gut));margin:0 var(--gut);background:#fff;color:var(--earth)}
+.record figcaption{position:static;padding:10px 14px 0;background:none;font-size:14px}
+.record pre{margin:0;padding:6px 14px 14px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;min-height:9.6em}
+.join{display:flex;align-items:center;gap:16px;padding:0 var(--gut) 26px;font-weight:600}
+.join input{flex:1;height:30px;accent-color:var(--blue);cursor:ew-resize}
 
 /* More work */
 .more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(420px,64svh);color:#fff;background:var(--earth)}
@@ -157,6 +171,11 @@ nav .reach:hover{background:#fff;text-decoration:none}
 #key:empty{display:none}
 
 @media(max-width:960px){
+  .data4{grid-template-columns:minmax(0,1fr)}
+  .stage{min-height:0}
+  .stack{width:min(92vw,560px);margin:20px auto 0}
+  .record{position:relative;bottom:auto;width:auto;margin-block:26px 18px}
+  .record.gone{opacity:1}
   .growth{display:flex;flex-direction:column-reverse}
   .growth canvas{height:62svh;min-height:380px}
   .growth canvas#growth{height:56svh}
@@ -181,8 +200,6 @@ nav .reach:hover{background:#fff;text-decoration:none}
   .hero .tools{top:auto;bottom:230px}
   #info{top:92px;width:calc(100% - 2*var(--gut));max-height:36svh}
   figcaption{padding:8px 10px;font-size:14px}
-  .data4>img{height:62svh}
-  .data4 .text{position:static;width:auto;padding:36px var(--gut)}
   .more{grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(400px,64svh)}
   .more .tall{grid-row:auto}
 }

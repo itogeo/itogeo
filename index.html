@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ian Van Dusen | GIS and custom maps in Bozeman, Montana | Ito Geospatial</title>
-<meta name="description" content="Portfolio of Ian Van Dusen, Ito Geospatial: GIS, cartography, satellite imagery and web maps in Bozeman, Montana.">
+<title>Ito Geospatial | GIS and mapping studio in Bozeman, Montana</title>
+<meta name="description" content="Ito Geospatial is a mapping studio in Bozeman, Montana: GIS, cartography, satellite imagery, web maps and public records.">
 <link rel="canonical" href="https://itogeospatial.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://itogeospatial.com/">
@@ -26,13 +26,13 @@
 
 <header class="hero" id="top">
   <div class="scene">
-    <img src="/assets/img/ennis-photo.webp" srcset="/assets/img/ennis-photo-1600.webp 1600w, /assets/img/ennis-photo.webp 2800w" sizes="max(100vw, 160svh)" width="2800" height="1750" fetchpriority="high" alt="Aerial photo of Ennis, Montana, with the Madison River running past the town">
+    <img src="/assets/img/manhattan-photo.webp" srcset="/assets/img/manhattan-photo-1600.webp 1600w, /assets/img/manhattan-photo.webp 2800w" sizes="max(100vw, 160svh)" width="2800" height="1750" fetchpriority="high" alt="Aerial photo of round irrigated fields beside the town of Manhattan, Montana">
   </div>
   <div class="map" id="photo-map"></div>
   <div class="shade"></div>
   <div class="data">
     <div class="scene">
-      <img src="/assets/img/ennis-map.webp" srcset="/assets/img/ennis-map-1600.webp 1600w, /assets/img/ennis-map.webp 2800w" sizes="max(100vw, 160svh)" width="2800" height="1750" alt="The same place drawn from public data: farm fields, property lines, buildings, roads, streams and wetlands">
+      <img src="/assets/img/manhattan-map.webp" srcset="/assets/img/manhattan-map-1600.webp 1600w, /assets/img/manhattan-map.webp 2800w" sizes="max(100vw, 160svh)" width="2800" height="1750" alt="The same fields colored by crop, with property lines, buildings, roads, streams and wetlands">
     </div>
     <div class="map" id="data-map"></div>
   </div>
@@ -44,7 +44,7 @@
     <a href="#work">Work</a>
     <a class="reach" href="#contact">Contact</a>
   </nav>
-  <h1>Maps and data tools by Ian Van Dusen<span class="where">Mapping studio in Bozeman, Montana</span></h1>
+  <h1>Mapping studio in Bozeman, Montana</h1>
   <div class="tools">
     <button id="in" type="button" aria-label="Zoom in">+</button>
     <button id="out" type="button" aria-label="Zoom out">−</button>
@@ -58,14 +58,13 @@
   <div class="caption">
     <div class="views" role="group" aria-label="Choose what the map shows">
       <button type="button" data-view="all" aria-pressed="true">Everything</button>
-      <button type="button" data-view="build" aria-pressed="false">Hard to build on</button>
-      <button type="button" data-view="farm" aria-pressed="false">Farmland</button>
-      <button type="button" data-view="protect" aria-pressed="false">Protected</button>
-      <button type="button" data-view="wild" aria-pressed="false">Wildlife</button>
-      <button type="button" data-view="built" aria-pressed="false">Buildings</button>
+      <button type="button" data-view="crops" aria-pressed="false">Crops</button>
+      <button type="button" data-view="soil" aria-pressed="false">Soil</button>
+      <button type="button" data-view="water" aria-pressed="false">Water</button>
+      <button type="button" data-view="built" aria-pressed="false">Town</button>
     </div>
     <ul id="key"></ul>
-    <p>Ennis, Montana. Drag, zoom, or click anything. <a href="#sources">Sources</a></p>
+    <p>Farms around Manhattan, Montana. Drag, zoom, or click a field. <a href="#sources">Sources</a></p>
   </div>
 </header>
 
@@ -119,12 +118,19 @@
   </section>
 
   <section class="data4" id="data4">
-    <img src="/assets/img/livingston-map.webp" width="2200" height="1375" loading="lazy" alt="Map of Livingston, Montana, showing every lot, building, road and stream">
     <div class="text">
       <h2>Data4MT</h2>
       <p class="lead">Montana’s public records, in one map.</p>
-      <p>Parcels, permits, zoning and water rights, matched to the land. By invitation for now.</p>
-      <p class="links"><a class="button" href="mailto:itogeospatial@gmail.com?subject=Data4MT%20access">Ask for access</a></p>
+      <p>The records sit on separate government websites, in different formats. I collect them, read them, and match each one to its piece of land.</p>
+      <ol id="sheets"></ol>
+      <p class="links"><a class="button" href="mailto:itogeospatial@gmail.com?subject=Data4MT%20access">Ask for access</a> <span>By invitation for now.</span></p>
+    </div>
+    <div class="stage">
+      <div class="stack" id="stack" role="img" aria-label="Seven sheets of public records for midtown Bozeman, floating apart and then dropping together into one map">
+        <img src="/assets/img/stack-photo.webp" width="1400" height="1400" loading="lazy" alt="">
+      </div>
+      <figure class="record"><figcaption id="record-from"></figcaption><pre id="record"></pre></figure>
+      <div class="join"><span>Apart</span><input id="join" type="range" min="0" max="100" value="0" aria-label="Put the sheets together"><span>One map</span></div>
     </div>
   </section>
 
@@ -163,8 +169,8 @@
     <p class="small">© 2026 Ito Geospatial LLC</p>
     <details class="small" id="sources">
       <summary>Data sources and licenses</summary>
-      <p>Aerial photo: USDA and USGS, The National Map. Elevation: USGS 3DEP and SRTM, partly through Mapzen terrain tiles on AWS. Property lines, public land, roads, addresses, streams and soils: Montana State Library, with NRCS soils and Montana Department of Revenue records. Farm fields: Montana DNRC and the University of Montana Climate Office. Water rights and flood zones: Montana DNRC. Winter range and fishing access: Montana Fish, Wildlife &amp; Parks. Wetland: U.S. Fish and Wildlife Service. Power lines, bridges, dams and the river gauge: federal inventories.</p>
-      <p>Building outlines: Oak Ridge National Laboratory and FEMA, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, recolored. Bozeman building years: Montana Department of Revenue. Some of those positions come from <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> and Microsoft through the <a href="https://overturemaps.org">Overture Maps Foundation</a>, under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>, and the <a href="/assets/bozeman-buildings.bin" download>position file</a> is offered under the same license.</p>
+      <p>Aerial photo: USDA and USGS, The National Map. Elevation: USGS 3DEP and SRTM, partly through Mapzen terrain tiles on AWS. Property lines, roads, streams and soils: Montana State Library, with NRCS soils and Montana Department of Revenue records. Farm fields: Montana Statewide Irrigation Dataset, Montana DNRC. Crops: USDA NASS Cropland Data Layer 2025, an estimate from satellite images, so some fields will be wrong. Water rights and flood zones: Montana DNRC. Fishing access: Montana Fish, Wildlife &amp; Parks. Wetland: U.S. Fish and Wildlife Service. Power lines, bridges, dams and the river gauge: federal inventories.</p>
+      <p>Data4MT sheets, collected to December 2026: City of Bozeman zoning, permits and planning files, and the Gallatin County recorder’s index. Building outlines: Oak Ridge National Laboratory and FEMA, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, recolored. Bozeman building years: Montana Department of Revenue. Some of those positions come from <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> and Microsoft through the <a href="https://overturemaps.org">Overture Maps Foundation</a>, under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>, and the <a href="/assets/bozeman-buildings.bin" download>position file</a> is offered under the same license.</p>
       <p>Snow depth: USDA NRCS SNOTEL. Wind: Montana Mesonet and other stations listed on Snowline. Satellite images contain modified Copernicus Sentinel data 2026, and NASA Earth Observatory / USGS Landsat images. Salmon River photo by <a href="https://www.flickr.com/photos/treegrow/15206299986/">Katja Schulz</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped. Map software: <a href="/assets/maplibre/LICENSE.txt">MapLibre</a>. Typeface: <a href="/assets/fonts/OFL.txt">Host Grotesk</a>.</p>
       <p>These maps are for information only. They are not a legal survey and are not suitable for legal, engineering or surveying use. The agencies named here do not endorse this site.</p>
     </details>
@@ -182,7 +188,7 @@
     if (by) { e.preventDefault(); move(+swipe.getAttribute('aria-valuenow') + by); }
   });
   hero.addEventListener('slide', e => move(e.detail));
-  move(47);
+  move(innerWidth < 640 ? 72 : 47); // on a phone the title needs the photo behind it
 }
 {
   // Copy the email address, for people whose mail links open nothing
@@ -268,5 +274,6 @@
 }
 </script>
 <script type="module" src="/assets/map.js"></script>
+<script type="module" src="/assets/stack.js"></script>
 </body>
 </html>

@@ -4,25 +4,31 @@ import { Map, setWorkerUrl } from '/assets/maplibre/maplibre-gl.mjs';
 setWorkerUrl(new URL('/assets/maplibre/maplibre-gl-worker.mjs', location.href).href);
 
 const hero = document.querySelector('.hero'), info = document.getElementById('info');
-const AREA = [-111.86, 45.255, -111.585, 45.475], HOME = [-111.733, 45.347];
-const homeZoom = () => Math.log2(40075016.7 * Math.max(innerWidth, hero.clientHeight * 1.6) / (512 * 7400));
+const AREA = [-111.5, 45.735, -111.225, 45.945], HOME = [-111.358, 45.8395], WIDE = 14500;
+const homeZoom = () => Math.log2(40075016.7 * Math.max(innerWidth, hero.clientHeight * 1.6) / (512 * WIDE));
 
 const BLUE = '#53b4d9', DARK = '#14120f';
-const src = (id, layer, type, paint, more = {}) => ({ id, type, source: 'ennis', 'source-layer': layer, paint, ...more });
+const src = (id, layer, type, paint, more = {}) => ({ id, type, source: 'place', 'source-layer': layer, paint, ...more });
 const wide = (a, b, c) => ['interpolate', ['exponential', 1.6], ['zoom'], 11, a, 14, b, 17, c];
 const label = (id, layer, field, color, more = {}, minzoom = 12) => ({
-  id, type: 'symbol', source: 'ennis', 'source-layer': layer, minzoom,
+  id, type: 'symbol', source: 'place', 'source-layer': layer, minzoom,
   layout: { 'text-field': field, 'text-font': ['Host Grotesk'], 'text-size': 13, 'text-padding': 12, ...more },
   paint: { 'text-color': color, 'text-halo-color': DARK, 'text-halo-width': 1.6 },
 });
+
+// Crops, from the USDA's 2025 satellite estimate for each field
+const CROPS = { wheat: ['Wheat', '#f0c04a'], barley: ['Barley and oats', '#c98a3a'], alfalfa: ['Alfalfa', '#2fa673'], hay: ['Hay and pasture', '#8fae5a'], potato: ['Potatoes', '#b78be8'], peas: ['Dry peas', '#a9e6c4'], corn: ['Corn', '#f2703d'], canola: ['Canola', '#fff27a'], fallow: ['Resting', '#8a7663'] };
+const crop = ['match', ['get', 'c'], ...Object.entries(CROPS).flatMap(([k, v]) => [k, v[1]]), '#8fae5a'];
 
 const LAYERS = [
   src('contours', 'contours', 'line', { 'line-color': '#fff', 'line-opacity': ['case', ['==', ['%', ['round', ['/', ['get', 'ft'], 100]], 5], 0], .16, .07], 'line-width': .8 }),
   src('winter', 'winter', 'fill', { 'fill-color': ['match', ['get', 'k'], 'elk', '#d9895b', '#e0c25e'], 'fill-opacity': .3 }),
   src('soils', 'soils', 'fill', { 'fill-color': ['match', ['get', 'k'], 'p', '#e0a63f', '#8f6b3c'], 'fill-opacity': .5 }),
   src('public', 'public', 'fill', { 'fill-color': '#b9a06a', 'fill-opacity': .2 }),
-  src('fields', 'fields', 'fill', { 'fill-color': ['match', ['get', 't'], 'P', '#b5cf4e', 'S', '#93b547', '#6f9440'], 'fill-opacity': .62 }),
-  src('fields-edge', 'fields', 'line', { 'line-color': '#d7ea85', 'line-opacity': .5, 'line-width': 1 }),
+  src('fields', 'fields', 'fill', { 'fill-color': crop, 'fill-opacity': ['match', ['get', 't'], 'D', .55, .95] }),
+  src('fields-edge', 'fields', 'line', { 'line-color': '#14120f', 'line-opacity': ['match', ['get', 't'], 'D', .25, .8], 'line-width': wide(.6, 1.6, 3) }),
+  // The photo's light and dark over the crop colors, so tracks and sprinkler rings stay visible
+  { id: 'grain', type: 'raster', source: 'usgs', paint: { 'raster-saturation': -1, 'raster-contrast': .7, 'raster-opacity': .2 } },
   src('flood', 'flood', 'fill', { 'fill-color': '#5d86e8', 'fill-opacity': .2 }),
   src('wetlands', 'wetlands', 'fill', { 'fill-color': ['match', ['get', 'kind'], 'Freshwater Emergent Wetland', '#37a08a', 'Freshwater Scrub-Shrub Wetland', '#2c8f86', 'Freshwater Forested Wetland', '#1f6d6b', '#5b8a45'], 'fill-opacity': .68 }),
   src('streams', 'streams', 'line', { 'line-color': BLUE, 'line-width': wide(.5, 1.5, 5), 'line-opacity': .9 }),
@@ -44,19 +50,18 @@ const LAYERS = [
 ];
 
 const KEY = {
-  fields: ['Farm fields', '#93b547'], buildings: ['Homes and buildings', '#f3d9b1'], business: ['Businesses', '#ee8a5f'], school: ['Schools', '#ffd23f'], civic: ['Public buildings', '#c9a2f0'],
-  parcels: ['Property lines', '#8d9294'], roads: ['Roads', '#fff'], power: ['Power lines', '#ff6f61'], water: ['Water', BLUE], wetlands: ['Wetland', '#37a08a'], riverside: ['Riverside woods', '#5b8a45'],
-  flood: ['Flood zone', '#5d86e8'], public: ['Public land', '#b9a06a'], rights: ['Water rights', '#9be3ff'],
-  prime: ['Prime farmland', '#e0a63f'], other: ['Other important farmland', '#8f6b3c'], elk: ['Elk winter range', '#d9895b'], deer: ['Mule deer winter range', '#e0c25e'], fishing: ['Fishing access', '#ff9d5c'],
+  buildings: ['Homes and buildings', '#f3d9b1'], business: ['Businesses', '#ee8a5f'], school: ['Schools', '#ffd23f'], civic: ['Public buildings', '#c9a2f0'],
+  parcels: ['Property lines', '#c9cecb'], roads: ['Roads', '#fff'], power: ['Power lines', '#ff6f61'], water: ['Water', BLUE], wetlands: ['Wetland', '#37a08a'], riverside: ['Riverside woods', '#5b8a45'],
+  flood: ['Flood zone', '#5d86e8'], rights: ['Water rights', '#9be3ff'], prime: ['Prime farmland', '#e0a63f'], other: ['Other important farmland', '#8f6b3c'], ...CROPS,
 };
-const BASE = ['contours', 'streams', 'water', 'roads', 'roads-case', 'n-water', 'n-roads', 'n-contours', 'parcels-hit'];
+const crops = ['wheat', 'barley', 'alfalfa', 'hay', 'potato', 'peas', 'corn'];
+const BASE = ['streams', 'water', 'roads', 'roads-case', 'n-water', 'n-roads', 'parcels-hit'];
 const VIEWS = {
-  all: { show: LAYERS.map(l => l.id).filter(id => !['winter', 'soils'].includes(id)), key: [] },
-  build: { show: ['flood', 'wetlands', 'parcels', 'buildings'], key: ['flood', 'wetlands', 'riverside', 'water'], strong: { flood: .5 } },
-  farm: { show: ['soils', 'fields-edge', 'fields', 'rights'], key: ['fields', 'prime', 'other', 'rights', 'water'] },
-  protect: { show: ['public', 'public-edge', 'fishing', 'n-fishing'], key: ['public', 'fishing', 'water'], strong: { public: .42 } },
-  wild: { show: ['winter', 'wetlands', 'buildings'], key: ['elk', 'deer', 'wetlands', 'riverside', 'water'] },
-  built: { show: ['buildings', 'parcels', 'power', 'spots'], key: ['buildings', 'business', 'school', 'civic', 'parcels', 'roads', 'power'] },
+  all: { show: ['fields', 'grain', 'fields-edge', 'wetlands', 'parcels', 'power', 'buildings', 'spots', 'fishing', 'n-fishing'], key: crops },
+  crops: { show: ['fields', 'grain', 'fields-edge'], key: [...crops, 'fallow'] },
+  soil: { show: ['soils'], key: ['prime', 'other'] },
+  water: { show: ['flood', 'wetlands', 'rights'], key: ['water', 'rights', 'wetlands', 'riverside', 'flood'], strong: { flood: .5 } },
+  built: { show: ['buildings', 'parcels', 'power', 'spots'], key: ['buildings', 'business', 'school', 'civic', 'parcels', 'power'] },
 };
 
 const options = (container, style) => ({
@@ -64,18 +69,20 @@ const options = (container, style) => ({
   dragRotate: false, pitchWithRotate: false, touchPitch: false, cooperativeGestures: true, attributionControl: false,
   locale: { 'CooperativeGesturesHandler.WindowsHelpText': 'Hold Ctrl and scroll to zoom', 'CooperativeGesturesHandler.MacHelpText': 'Hold ⌘ and scroll to zoom', 'CooperativeGesturesHandler.MobileHelpText': 'Use two fingers to move the map' },
 });
+const USGS = { type: 'raster', tileSize: 256, maxzoom: 16, bounds: AREA, tiles: ['https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}'] };
 const photo = new Map(options('photo-map', {
   version: 8,
-  sources: { usgs: { type: 'raster', tileSize: 256, maxzoom: 16, bounds: AREA, tiles: ['https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/tile/{z}/{y}/{x}'] } },
+  sources: { usgs: USGS },
   layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#4b4a3d' } }, { id: 'usgs', type: 'raster', source: 'usgs' }],
 }));
 const data = new Map(options('data-map', {
   version: 8,
   sources: {
-    ennis: { type: 'vector', tiles: [location.origin + '/assets/tiles/ennis/{z}/{x}/{y}.pbf'], minzoom: 10, maxzoom: 14, bounds: AREA },
-    terrain: { type: 'image', url: '/assets/img/ennis-terrain.webp', coordinates: [[AREA[0], AREA[3]], [AREA[2], AREA[3]], [AREA[2], AREA[1]], [AREA[0], AREA[1]]] },
+    place: { type: 'vector', tiles: [location.origin + '/assets/tiles/manhattan/{z}/{x}/{y}.pbf'], minzoom: 10, maxzoom: 14, bounds: AREA },
+    usgs: USGS,
   },
-  layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#1f2223' } }, { id: 'terrain', type: 'raster', source: 'terrain' }, ...LAYERS],
+  // The same photo, dark and gray, so the land still shows between the data
+  layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#1b1d1d' } }, { id: 'usgs', type: 'raster', source: 'usgs', paint: { 'raster-saturation': -1, 'raster-brightness-max': .42, 'raster-contrast': .15 } }, ...LAYERS],
 }));
 for (const m of [photo, data]) { m.touchZoomRotate.disableRotation(); m.keyboard.disableRotation(); }
 
@@ -90,12 +97,12 @@ const follow = (a, b) => a.on('move', e => {
 });
 follow(photo, data); follow(data, photo);
 
-// Question buttons
+// View buttons
 const buttons = [...document.querySelectorAll('[data-view]')], key = document.getElementById('key');
 const choose = name => {
   const v = VIEWS[name], on = new Set([...BASE, ...v.show]);
   for (const l of LAYERS) data.setLayoutProperty(l.id, 'visibility', on.has(l.id) ? 'visible' : 'none');
-  for (const id of ['flood', 'public']) data.setPaintProperty(id, 'fill-opacity', v.strong?.[id] ?? LAYERS.find(l => l.id === id).paint['fill-opacity']);
+  for (const id of ['flood']) data.setPaintProperty(id, 'fill-opacity', v.strong?.[id] ?? LAYERS.find(l => l.id === id).paint['fill-opacity']);
   for (const b of buttons) b.setAttribute('aria-pressed', b.dataset.view === name);
   key.replaceChildren(...v.key.map(k => { const li = document.createElement('li'); li.textContent = KEY[k][0]; li.style.setProperty('--c', KEY[k][1]); return li; }));
   info.hidden = true;
@@ -117,7 +124,7 @@ const SAY = {
   fishing: p => [p.name, [acres(p)]],
   water: p => [p.name || p.kind, []],
   streams: p => [p.name || p.kind, [p.name && lower(p.kind)]],
-  fields: p => ['Farm field', [lower(p.kind), acres(p)]],
+  fields: p => [p.crop || 'Farm field', [lower(p.kind), acres(p)]],
   soils: p => [p.kind, [p.soil]],
   wetlands: p => [p.kind === 'Riparian' ? 'Riverside woods and brush' : p.kind, [acres(p)]],
   flood: p => ['Flood zone ' + p.zone, [lower(p.kind)]],

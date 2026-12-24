@@ -1,0 +1,62 @@
+[
+ {
+  "id": "zoning",
+  "name": "zoning districts",
+  "count": 14,
+  "color": "#f0c04a",
+  "how": "City map service",
+  "from": "From the city’s map service",
+  "raw": "{\n  \"code\": \"B-2M\",\n  \"name\": \"Community Mixed Use\",\n  \"juris\": \"City of Bozeman\"\n}",
+  "flat": 0.38
+ },
+ {
+  "id": "lots",
+  "name": "lots",
+  "count": 2551,
+  "color": "#ffffff",
+  "how": "State download",
+  "from": "From the State Library’s county file",
+  "raw": "PARCELID    06079801405370000\nTotalAcres  0.515\nSubdivision NORTH 7TH ADD\nLegal       S01, T02 S, R05 E, BLOCK 1, Lot 4A, PLAT E-21-D",
+  "flat": 0.55
+ },
+ {
+  "id": "buildings",
+  "name": "buildings",
+  "count": 2636,
+  "color": "#ee8a5f",
+  "how": "Federal download",
+  "from": "From the federal building file",
+  "raw": "build_id   1856272\noccupancy  Commercial\naddress    718 NORTH 7TH AVENUE\nfootprint  5,027 sq ft\nimage date 2019-07-20",
+  "flat": 1
+ },
+ {
+  "id": "recorded",
+  "name": "recorded documents",
+  "count": 3315,
+  "color": "#2fa673",
+  "how": "Read from the county recorder’s website",
+  "from": "From the county recorder’s index",
+  "raw": "2844450    2025-02-11\nNORTH SEVENTH ADDITION TO BOZEMAN\nLot 1 Block 1 | Lot 2 Block 1 | Lot 3 Block 1",
+  "flat": 0.32
+ },
+ {
+  "id": "permits",
+  "name": "building permits",
+  "count": 4242,
+  "color": "#53b4d9",
+  "how": "City permit records",
+  "from": "From the city’s permit records",
+  "raw": "2500038771\nFIRE SPRINKLER SYSTEMS\n706 N 7TH AVE\nIssued 2025-08-05\nFinal Inspection Complete",
+  "flat": 0.95
+ },
+ {
+  "id": "projects",
+  "name": "development projects",
+  "count": 126,
+  "color": "#ff7a45",
+  "how": "City project list and its scanned PDFs",
+  "from": "From page 1 of a city PDF",
+  "raw": "DEVELOPMENT REVIEW APPLICATION\nProject Name: 7th & Aspen mixed-Use Master PLan\nProject Type(s): Master Site Plan MSP\nNumber of Buildings: 3\nBuilding Height (ft): 80",
+  "flat": 0.9
+ }
+]
