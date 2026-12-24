@@ -18,7 +18,9 @@ Preview: `python3 -m http.server 8090`, then open http://localhost:8090.
 | Raw records in the Data4MT stack | `assets/stack.json` (sheets are `assets/img/stack-*.webp`) |
 | Photo and email | `assets/img/ian.webp`, and search `index.html` for `itogeospatial@gmail.com` |
 
-Look at it first with `python3 -m http.server 8091`, then deploy with `./deploy.sh`.
+Look at it first with `python3 -m http.server 8091`.
+
+Cloudflare Pages is connected to this repository. Every push to a branch builds a public preview address (not listed in search), and a push or merge to `main` goes live.
 
 ## What ages if nobody touches it
 
