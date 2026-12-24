@@ -1,6 +1,5 @@
 #!/bin/bash
-# Deploy to Cloudflare Pages
-python3 scripts/build_portfolio.py || exit 1
+# Deploy to Cloudflare Pages. The site is plain HTML and CSS: nothing to build.
 echo "Deploying to Cloudflare Pages..."
 npx wrangler pages deploy . --project-name=itogeo
 echo "Done! Check https://itogeospatial.com"

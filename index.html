@@ -1,136 +1,118 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ito Geospatial</title>
-  <link rel="icon" href="/favicon.ico" />
-  <link rel="stylesheet" href="/assets/css/style.css" />
-  <style>
-    .project-card .card-cta {
-      display: inline-block;
-      margin-top: 0.5rem;
-      color: var(--accent-primary);
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ito Geospatial</title>
+<meta name="description" content="Ito Geospatial makes maps from satellite imagery and public records. Bozeman, Montana.">
+<link rel="canonical" href="https://itogeospatial.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://itogeospatial.com/">
+<meta property="og:title" content="Ito Geospatial">
+<meta property="og:description" content="Maps from satellite imagery and public records. Bozeman, Montana.">
+<meta property="og:image" content="https://itogeospatial.com/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14120f">
+<link rel="icon" href="/favicon.ico">
+<link rel="preload" href="/assets/fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-  <!-- HEADER INCLUDE -->
-  <div data-include="/partials/header.html"></div>
+<a class="skip" href="#work">Skip to the work</a>
 
-  <main>
-    <!-- HERO SECTION -->
-    <section class="hero dynamic-bg">
-      <div class="hero-content">
-        <h1>Ito Geospatial</h1>
-        <p>Mapping studio in Bozeman, Montana.</p>
-      </div>
-    </section>
+<header class="hero" id="top">
+  <div class="scene">
+    <img src="/assets/img/first-snow.webp" srcset="/assets/img/first-snow-1500.webp 1500w, /assets/img/first-snow.webp 2400w" sizes="max(100vw, 163svh)" width="2400" height="1473" fetchpriority="high" alt="Satellite image of the Gallatin Valley, the Bridger Range and the Crazy Mountains after the first snow, October 16, 2026">
+  </div>
+  <div class="scene snowmap">
+    <img src="/assets/img/first-snow-map.webp" srcset="/assets/img/first-snow-map-1500.webp 1500w, /assets/img/first-snow-map.webp 2400w" sizes="max(100vw, 163svh)" width="2400" height="1473" alt="The Snowline map of the same morning, with snow drawn in blue">
+  </div>
+  <div class="shade"></div>
+  <div class="scene places" aria-hidden="true"><div>
+    <span style="left:33.7%;top:75.7%">Bozeman</span>
+    <span style="left:41.5%;top:50%">Bridger Range</span>
+    <span style="left:61.6%;top:78.4%">Livingston</span>
+  </div></div>
+  <input id="swipe" type="range" min="0" max="100" step="0.5" value="60" aria-label="Slide between the satellite image and the snow map">
+  <div class="line" aria-hidden="true"></div>
 
-    <div id="work" class="anchor-target"></div>
-    <!-- SPOTLIGHT:START -->
-<div class="sp-wrap">
-<section class="sp" id="spotlight-snowline">
-<div class="sp-text">
-<h2 class="sp-name">Snowline</h2>
-<p class="sp-headline">Where the snow is today, from space.</p>
-<div class="sp-actions"><a class="tlink" href="https://snowline.itogeospatial.com" target="_blank" rel="noopener">Open Snowline ↗</a></div>
-</div>
-<figure class="sp-inset">
-<div class="sp-frame">
-<iframe src="https://snowline.itogeospatial.com" title="Snowline live map" loading="lazy" allow="fullscreen"></iframe>
-<button class="sp-activate" type="button" aria-label="Use the Snowline map"></button>
-</div>
-<figcaption><a href="https://snowline.itogeospatial.com" target="_blank" rel="noopener">snowline.itogeospatial.com ↗</a><span>Live — click the map to pan and zoom</span></figcaption>
-</figure>
-</section>
-<section class="sp sp--flip" id="spotlight-data4mt">
-<div class="sp-text">
-<h2 class="sp-name">Data4MT</h2>
-<p class="sp-headline">Montana&#x27;s public records, in one map.</p>
-<div class="sp-actions"><a class="tlink" href="mailto:itogeospatial@gmail.com?subject=Data4MT%20data%20feed">Ask about a data feed</a><a class="tlink" href="https://data4mt.itogeospatial.com" target="_blank" rel="noopener">Open the map ↗</a></div>
-</div>
-<figure class="sp-inset">
-<div class="sp-frame">
-<iframe src="https://data4mt.itogeospatial.com" title="Data4MT live map" loading="lazy" allow="fullscreen"></iframe>
-<button class="sp-activate" type="button" aria-label="Use the Data4MT map"></button>
-</div>
-<figcaption><a href="https://data4mt.itogeospatial.com" target="_blank" rel="noopener">data4mt.itogeospatial.com ↗</a><span>Live — click the map to pan and zoom</span></figcaption>
-</figure>
-</section>
-</div>
+  <nav aria-label="Main">
+    <a class="logo" href="#top"><img src="/assets/img/logo-white.webp" width="400" height="313" alt="Ito Geospatial"></a>
+    <a href="#work">Work</a>
+    <a href="https://github.com/itogeo">GitHub</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <h1>Maps from satellite imagery and public records.</h1>
+  <p class="caption"><b>Drag to turn the satellite image into a snow map.</b> Sentinel-2, October 16, 2026. Bozeman, Montana.</p>
+</header>
+
+<main id="work">
+  <section class="snowline">
+    <div class="text">
+      <h2>Snowline</h2>
+      <p class="lead">Where the snow is, from space.</p>
+      <p>A snow map of southwest Montana from every useful Sentinel-2 pass, checked against snow stations on the ground. Free and open source.</p>
+      <p class="links"><a class="button" href="https://line.itogeospatial.com/snow/">Open the map</a> <a href="https://line.itogeospatial.com/snow/methods.html">How it works</a> <a href="https://github.com/itogeo/line">Code</a></p>
+    </div>
+    <figure><img src="/assets/img/bridgers-oct-3.webp" width="1200" height="1122" loading="lazy" alt="Bozeman and the Bridger Range with almost no snow"><figcaption>October 3</figcaption></figure>
+    <figure><img src="/assets/img/bridgers-oct-16.webp" width="1200" height="1122" loading="lazy" alt="The same area under snow"><figcaption>October 16</figcaption></figure>
+  </section>
+
+  <section class="data4">
+    <img src="/assets/img/valley.webp" width="1500" height="1129" loading="lazy" alt="Satellite image of fields, subdivisions and rivers in the Gallatin Valley">
+    <div class="text">
+      <h2>Data4MT</h2>
+      <p class="lead">Montana’s public records, in one map.</p>
+      <p>Parcels, permits, zoning, conservation easements and water rights, matched to the land they describe. By invitation for now.</p>
+      <p class="links"><a class="button" href="mailto:itogeospatial@gmail.com?subject=Data4MT%20access">Ask for access</a></p>
+    </div>
+  </section>
+
+  <section class="more" aria-label="More work">
+    <article class="tall">
+      <img src="/assets/img/bozeman-creek.webp" width="1100" height="1482" loading="lazy" alt="Satellite image of Bozeman and the forested canyons south of it">
+      <div><h2>Gallatin Continuity</h2>
+      <p>Follows Bozeman Creek from the mountains through town, and shows how the rules along it change. Made with the Gallatin Watershed Council.</p>
+      <p class="links"><a href="https://gwc.itogeospatial.com">Open the map</a> <a href="https://github.com/itogeo/gallatin_continuity">Code</a></p></div>
+    </article>
+    <article>
+      <img src="/assets/img/great-falls.webp" width="1300" height="1000" loading="lazy" alt="Satellite image of strip farming around Great Falls, Montana">
+      <div><h2>Montana airports</h2>
+      <p>What the state’s airports bring to its economy. Made with Zenith Economics and the MSU Geospatial Core Facility.</p>
+      <p class="links"><a href="https://storymaps.arcgis.com/stories/534906760ca243e0b4aee889878dd74f">Open the story</a></p></div>
+    </article>
+    <article id="salmon">
+      <img src="/assets/img/salmon.webp" width="1300" height="975" loading="lazy" alt="The Salmon River near Stanley, Idaho">
+      <div><h2>Salmon River permits</h2>
+      <p>Watched Recreation.gov for cancelled river permits and sent an email when a date opened. Not running now.</p></div>
+    </article>
+  </section>
+
+  <section class="partners">
+    <h2>Partners</h2>
+    <a href="https://www.montana.edu/geospatial/"><img src="/data/partner_logos/MSU_GCF.png" width="1080" height="360" loading="lazy" alt="MSU Geospatial Core Facility"></a>
+    <a class="dark" href="https://www.zenithecon.com/"><img src="/data/partner_logos/ZenithEcon.png" width="1080" height="536" loading="lazy" alt="Zenith Economics"></a>
+    <a href="https://www.gvlt.org/"><img src="/data/partner_logos/GVLT_logo.png" width="620" height="196" loading="lazy" alt="Gallatin Valley Land Trust"></a>
+  </section>
+</main>
+
+<footer id="contact">
+  <img src="/assets/img/beartooths.webp" width="2200" height="1000" loading="lazy" alt="">
+  <div>
+    <h2>Have something to map?</h2>
+    <p><a class="mail" href="mailto:itogeospatial@gmail.com">itogeospatial@gmail.com</a></p>
+    <p class="small">© 2026 Ito Geospatial LLC, Bozeman, Montana. <a href="https://github.com/itogeo">GitHub</a><br>
+    Images: modified Copernicus Sentinel data 2026; NASA Earth Observatory / USGS Landsat; Salmon River by <a href="https://www.flickr.com/photos/treegrow/15206299986/">Katja Schulz</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped.</p>
+  </div>
+</footer>
+
 <script>
-(function () {
-  // Each inset renders its site at desktop size (1280x800) and shrinks it to fit.
-  var frames = document.querySelectorAll('.sp-frame');
-  function fit() {
-    frames.forEach(function (f) { f.style.setProperty('--sp-fit', f.clientWidth / 1280); });
-  }
-  fit();
-  window.addEventListener('resize', fit);
-  if (window.ResizeObserver) { var ro = new ResizeObserver(fit); frames.forEach(function (f) { ro.observe(f); }); }
-})();
-document.querySelectorAll('.sp-inset').forEach(function (inset) {
-  var btn = inset.querySelector('.sp-activate');
-  if (!btn) return;
-  btn.addEventListener('click', function () {
-    // Too small to use in place on a phone: open the real site instead.
-    if (inset.clientWidth < 560) { var link = inset.querySelector('figcaption a'); if (link) window.open(link.href, '_blank', 'noopener'); return; }
-    inset.classList.add('is-live');
-  });
-  inset.addEventListener('mouseleave', function () { inset.classList.remove('is-live'); });
-});
+{
+  const hero = document.querySelector('.hero'), swipe = document.getElementById('swipe');
+  const move = () => hero.style.setProperty('--v', swipe.value);
+  swipe.addEventListener('input', move);
+  move();
+}
 </script>
-<!-- SPOTLIGHT:END -->
-
-    <!-- FEATURED:START -->
-<section class="why-ito-section pf-section">
-<div class="pf-heading"><h2>Work</h2></div>
-<div class="pf-grid">
-<article class="pf-card" id="gallatin-continuity">
-<h3>Gallatin Continuity</h3>
-<p class="pf-tagline">Habitat and hydrologic continuity across the Gallatin Valley.</p>
-<div class="pf-links"><a class="tlink" href="https://gwc.itogeospatial.com" target="_blank" rel="noopener">Open ↗</a><a class="tlink" href="https://github.com/itogeo/gallatin_continuity" target="_blank" rel="noopener">Code ↗</a></div>
-</article>
-<article class="pf-card" id="mt-airports">
-<h3>Montana Airport Economic Impact</h3>
-<p class="pf-tagline">Statewide airport economics — passengers, capital investment, workforce.</p>
-<div class="pf-links"><a class="tlink" href="https://storymaps.arcgis.com/stories/534906760ca243e0b4aee889878dd74f" target="_blank" rel="noopener">Open ↗</a></div>
-</article>
-<article class="pf-card" id="permit-alerts">
-<h3>Salmon River Permit Alerts</h3>
-<p class="pf-tagline">An email when a Four Rivers permit date opens up.</p>
-<div class="pf-links"><a class="tlink" href="https://itogeospatial.com/permits/" target="_blank" rel="noopener">Open ↗</a><a class="tlink" href="https://github.com/itogeo/rivertime" target="_blank" rel="noopener">Code ↗</a></div>
-</article>
-<article class="pf-card" id="mapdigitizer">
-<h3>Map Digitizer</h3>
-<p class="pf-tagline">Turn a screenshot of a zoning map into GeoJSON, Shapefile, or KML.</p>
-<div class="pf-links"><a class="tlink" href="https://mapdigitizer.onrender.com/" target="_blank" rel="noopener">Open ↗</a></div>
-</article>
-</div>
-</section>
-<!-- FEATURED:END -->
-
-    <!-- PARTNERS -->
-    <div data-include="/partials/partners.html"></div>
-
-    <section id="contact" class="page-section contact-section contact-simple">
-      <h2>Get in touch</h2>
-      <p class="contact-actions">
-        <a class="tlink tlink--big" href="mailto:itogeospatial@gmail.com?subject=Hello%20from%20itogeospatial.com">itogeospatial@gmail.com</a>
-      </p>
-    </section>
-  </main>
-
-  <!-- FOOTER INCLUDE -->
-  <div data-include="/partials/footer.html"></div>
-
-  <!-- JS -->
-  <script src="/assets/js/load_partials.js"></script>
-  <script src="/assets/js/backgrounds.js"></script>
-  <script src="/assets/js/header_fade.js"></script>
 </body>
 </html>
-<!-- deployed Wed Jan 28 09:52:46 MST 2026 -->

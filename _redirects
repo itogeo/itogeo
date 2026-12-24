@@ -1,0 +1,13 @@
+/about /#contact 302
+/about/* /#contact 302
+/about.html /#contact 302
+/expertise /#work 302
+/expertise/* /#work 302
+/expertise.html /#work 302
+/projects /#work 302
+/projects/* /#work 302
+/tools /#work 302
+/tools/* /#work 302
+/permits /#salmon 302
+/permits/* /#salmon 302
+/lock.html / 302
