@@ -129,15 +129,11 @@ figcaption{position:absolute;left:0;bottom:0;padding:10px 16px;background:#fff;f
 #sheets button:hover{background:#2a2722}
 #sheets [aria-pressed=true]{background:#35322d}
 .stage{position:relative;display:flex;flex-direction:column;min-height:min(100svh,880px);perspective:2600px}
-.stack{position:relative;width:min(86%,78svh,700px);aspect-ratio:1;margin:auto;transform-style:preserve-3d;transform:rotateX(62deg) rotateZ(-42deg) scale(.74)}
+.stack{position:relative;width:min(86%,78svh,700px);aspect-ratio:1;margin:auto;transform-style:preserve-3d;transform:translateY(29%) rotateX(62deg) rotateZ(-42deg) scale(.73)}
 .stack img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .4s;outline:1px solid #ffffff59}
-.record{transition:opacity .4s}
-.record.gone{opacity:0;pointer-events:none}
-.record{position:absolute;left:0;bottom:74px;width:min(380px,100% - 2*var(--gut));margin:0 var(--gut);background:#fff;color:var(--earth)}
+.record{position:absolute;left:0;bottom:32px;width:min(380px,100% - 2*var(--gut));margin:0 var(--gut);background:#fff;color:var(--earth)}
 .record figcaption{position:static;padding:10px 14px 0;background:none;font-size:14px}
 .record pre{margin:0;padding:6px 14px 14px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;min-height:9.6em}
-.join{display:flex;align-items:center;gap:16px;padding:0 var(--gut) 26px;font-weight:600}
-.join input{flex:1;height:30px;accent-color:var(--blue);cursor:ew-resize}
 
 /* More work */
 .more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(420px,64svh);color:#fff;background:var(--earth)}
@@ -192,7 +188,6 @@ nav .reach:hover{background:#fff;text-decoration:none}
   .stage{min-height:0}
   .stack{width:min(92vw,560px);margin:20px auto 0}
   .record{position:relative;bottom:auto;width:auto;margin-block:26px 18px}
-  .record.gone{opacity:1}
   .growth{display:flex;flex-direction:column-reverse}
   .growth canvas{height:62svh;min-height:380px}
   .growth canvas#growth{height:56svh}
