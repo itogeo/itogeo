@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GIS and custom maps in Bozeman, Montana | Ito Geospatial</title>
-<meta name="description" content="GIS, cartography and web maps for land trusts, businesses and agencies in Montana. Ito Geospatial is a mapping studio in Bozeman.">
+<title>Ian Van Dusen | GIS and custom maps in Bozeman, Montana | Ito Geospatial</title>
+<meta name="description" content="Portfolio of Ian Van Dusen, Ito Geospatial: GIS, cartography, satellite imagery and web maps in Bozeman, Montana.">
 <link rel="canonical" href="https://itogeospatial.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://itogeospatial.com/">
@@ -42,10 +42,9 @@
   <nav aria-label="Main">
     <a class="logo" href="#top"><img src="/assets/img/logo-white.webp" width="400" height="313" alt="Ito Geospatial"></a>
     <a href="#work">Work</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
+    <a class="reach" href="#contact">Contact</a>
   </nav>
-  <h1>I turn messy data into maps and tools.</h1>
+  <h1>Maps and data tools by Ian Van Dusen</h1>
   <div class="tools">
     <button id="in" type="button" aria-label="Zoom in">+</button>
     <button id="out" type="button" aria-label="Zoom out">−</button>
@@ -66,17 +65,40 @@
       <button type="button" data-view="built" aria-pressed="false">What is built here?</button>
     </div>
     <ul id="key"></ul>
-    <p>Ennis, Montana. Drag the map, zoom in, or click anything. <a href="#sources">Sources</a></p>
+    <p>Ennis, Montana. Drag, zoom, or click anything. <a href="#sources">Sources</a></p>
   </div>
 </header>
 
 <main id="work">
+  <section class="snowline" id="snow">
+    <div class="text">
+      <h2>Snowline</h2>
+      <p class="lead">This week’s snow, from satellites and stations on the ground.</p>
+      <div class="live-only">
+        <div id="snow-facts"></div>
+      </div>
+      <p class="links"><a class="button" href="https://line.itogeospatial.com/snow/">Open Snowline</a> <a href="https://github.com/itogeo/line">Code</a></p>
+      <p class="note">Not an <a href="https://www.mtavalanche.com/">avalanche forecast</a>.</p>
+    </div>
+    <div class="snowmap">
+      <img src="/assets/img/snowline.webp" width="1800" height="1500" loading="lazy" alt="Snowline map of southwest Montana with snow cover, station depths and wind">
+      <div class="map" id="snow-map"></div>
+      <div class="tools live-only"><button id="snow-in" type="button" aria-label="Zoom in">+</button><button id="snow-out" type="button" aria-label="Zoom out">−</button></div>
+      <div class="days live-only">
+        <p><b id="snow-date"></b> <span id="snow-spot" aria-live="polite">Click a station for its numbers.</span></p>
+        <input id="snow-day" type="range" min="0" max="6" value="6" step="1" aria-label="Day">
+        <ul class="key"><li style="--c:#cde8f5">Snow</li><li style="--c:#6d6f76">Cloud</li><li class="dot" style="--c:#14120f">Depth in inches</li><li class="dot" style="--c:#ffd23f">New snow since the first day</li><li style="--c:#ff8a5c">Gusts of 25 mph or more</li></ul>
+        <p id="snow-pass"></p>
+      </div>
+    </div>
+  </section>
+
   <section class="growth">
     <canvas id="growth" role="img" aria-label="Animated map of Bozeman. Each dot is a building, appearing in the year it was built, from 1860 to 2026."></canvas>
     <div class="text">
       <h2>Bozeman, one building at a time</h2>
       <p class="year"><output id="year">2026</output></p>
-      <p><span id="count">29,035</span> buildings. Each dot is one that still stands, placed in the year it was built.</p>
+      <p><span id="count">29,035</span> buildings still standing, by the year each was built.</p>
       <p class="links"><button id="play" type="button">Play again</button></p>
     </div>
     <div class="scrub">
@@ -86,51 +108,12 @@
     </div>
   </section>
 
-  <section class="skills">
-    <h2>Give me the messy version</h2>
-    <p class="lead">Satellite images, spreadsheets, old records, live feeds. Maps are often the result, but the work is getting data to a point where you can trust it and use it.</p>
-    <dl>
-      <div><dt>Collect</dt><dd>A program checks for new satellite images every day and makes the next snow map without me. <a href="https://github.com/itogeo/line/actions">See it run</a></dd></div>
-      <div><dt>Combine</dt><dd>Montana and Idaho keep highway marker records in different forms. I joined them into one open file of 673. <a href="https://github.com/itogeo/roadside">See the data</a></dd></div>
-      <div><dt>Explain</dt><dd>Passenger counts, investment and jobs at Montana’s airports, turned into a story anyone can follow. <a href="https://storymaps.arcgis.com/stories/534906760ca243e0b4aee889878dd74f">Read it</a></dd></div>
-      <div><dt>Build</dt><dd>The map at the top joins 17 public layers from a dozen sources. Click a spot and it answers in plain words. <a href="#top">Try it</a></dd></div>
-    </dl>
-    <figure class="checks">
-      <h3>And I check my own work</h3>
-      <p>Snowline’s maps matched stations on the ground in 370 of 424 checks this season, 87%. The misses are published too.</p>
-      <p class="legend"><span>Right</span><span>Wrong</span></p>
-      <ol aria-label="Station checks for each satellite pass"><li style="--a:75.8%;--m:0.0%" tabindex="0"><i></i><b></b><span>October 1: 25 right, 0 wrong</span></li><li style="--a:100.0%;--m:0.0%" tabindex="0"><i></i><b></b><span>October 3: 33 right, 0 wrong</span></li><li style="--a:6.1%;--m:0.0%" tabindex="0"><i></i><b></b><span>October 4: 2 right, 0 wrong</span></li><li style="--a:81.8%;--m:0.0%" tabindex="0"><i></i><b></b><span>October 6: 27 right, 0 wrong</span></li><li style="--a:57.6%;--m:0.0%" tabindex="0"><i></i><b></b><span>October 8: 19 right, 0 wrong</span></li><li style="--a:6.1%;--m:0.0%" tabindex="0"><i></i><b></b><span>October 9: 2 right, 0 wrong</span></li><li style="--a:3.0%;--m:0.0%" tabindex="0"><i></i><b></b><span>October 10: 1 right, 0 wrong</span></li><li style="--a:27.3%;--m:6.1%" tabindex="0"><i></i><b></b><span>October 13: 9 right, 2 wrong</span></li><li style="--a:3.0%;--m:0.0%" tabindex="0"><i></i><b></b><span>October 14: 1 right, 0 wrong</span></li><li style="--a:48.5%;--m:27.3%" tabindex="0"><i></i><b></b><span>October 16: 16 right, 9 wrong</span></li><li style="--a:33.3%;--m:3.0%" tabindex="0"><i></i><b></b><span>October 18: 11 right, 1 wrong</span></li><li style="--a:3.0%;--m:3.0%" tabindex="0"><i></i><b></b><span>October 19: 1 right, 1 wrong</span></li><li style="--a:48.5%;--m:6.1%" tabindex="0"><i></i><b></b><span>October 21: 16 right, 2 wrong</span></li><li style="--a:6.1%;--m:3.0%" tabindex="0"><i></i><b></b><span>October 23: 2 right, 1 wrong</span></li><li style="--a:6.1%;--m:0.0%" tabindex="0"><i></i><b></b><span>October 24: 2 right, 0 wrong</span></li><li style="--a:6.1%;--m:3.0%" tabindex="0"><i></i><b></b><span>October 26: 2 right, 1 wrong</span></li><li style="--a:21.2%;--m:0.0%" tabindex="0"><i></i><b></b><span>October 28: 7 right, 0 wrong</span></li><li style="--a:0.0%;--m:6.1%" tabindex="0"><i></i><b></b><span>October 29: 0 right, 2 wrong</span></li><li style="--a:33.3%;--m:3.0%" tabindex="0"><i></i><b></b><span>October 30: 11 right, 1 wrong</span></li><li style="--a:6.1%;--m:3.0%" tabindex="0"><i></i><b></b><span>October 31: 2 right, 1 wrong</span></li><li style="--a:6.1%;--m:3.0%" tabindex="0"><i></i><b></b><span>November 2: 2 right, 1 wrong</span></li><li style="--a:0.0%;--m:6.1%" tabindex="0"><i></i><b></b><span>November 3: 0 right, 2 wrong</span></li><li style="--a:33.3%;--m:9.1%" tabindex="0"><i></i><b></b><span>November 5: 11 right, 3 wrong</span></li><li style="--a:51.5%;--m:12.1%" tabindex="0"><i></i><b></b><span>November 7: 17 right, 4 wrong</span></li><li style="--a:3.0%;--m:0.0%" tabindex="0"><i></i><b></b><span>November 8: 1 right, 0 wrong</span></li><li style="--a:42.4%;--m:12.1%" tabindex="0"><i></i><b></b><span>November 10: 14 right, 4 wrong</span></li><li style="--a:39.4%;--m:18.2%" tabindex="0"><i></i><b></b><span>November 12: 13 right, 6 wrong</span></li><li style="--a:0.0%;--m:3.0%" tabindex="0"><i></i><b></b><span>November 13: 0 right, 1 wrong</span></li><li style="--a:36.4%;--m:21.2%" tabindex="0"><i></i><b></b><span>November 15: 12 right, 7 wrong</span></li><li style="--a:3.0%;--m:0.0%" tabindex="0"><i></i><b></b><span>November 18: 1 right, 0 wrong</span></li><li style="--a:0.0%;--m:3.0%" tabindex="0"><i></i><b></b><span>November 19: 0 right, 1 wrong</span></li><li style="--a:12.1%;--m:0.0%" tabindex="0"><i></i><b></b><span>November 20: 4 right, 0 wrong</span></li><li style="--a:33.3%;--m:0.0%" tabindex="0"><i></i><b></b><span>November 22: 11 right, 0 wrong</span></li><li style="--a:6.1%;--m:0.0%" tabindex="0"><i></i><b></b><span>November 23: 2 right, 0 wrong</span></li><li style="--a:72.7%;--m:6.1%" tabindex="0"><i></i><b></b><span>November 25: 24 right, 2 wrong</span></li><li style="--a:39.4%;--m:0.0%" tabindex="0"><i></i><b></b><span>December 7: 13 right, 0 wrong</span></li><li style="--a:12.1%;--m:0.0%" tabindex="0"><i></i><b></b><span>December 9: 4 right, 0 wrong</span></li><li style="--a:27.3%;--m:3.0%" tabindex="0"><i></i><b></b><span>December 10: 9 right, 1 wrong</span></li><li style="--a:39.4%;--m:0.0%" tabindex="0"><i></i><b></b><span>December 12: 13 right, 0 wrong</span></li><li style="--a:21.2%;--m:0.0%" tabindex="0"><i></i><b></b><span>December 15: 7 right, 0 wrong</span></li><li style="--a:33.3%;--m:0.0%" tabindex="0"><i></i><b></b><span>December 20: 11 right, 0 wrong</span></li><li style="--a:36.4%;--m:3.0%" tabindex="0"><i></i><b></b><span>December 22: 12 right, 1 wrong</span></li></ol>
-      <p class="ends"><span>October 1</span><span>December 22, 2026</span></p>
-      <p><a href="https://line.itogeospatial.com/snow/methods.html">How the check works</a></p>
-    </figure>
-    <figure class="code">
-      <h3>One query finds a day of satellite images</h3>
-      <pre tabindex="0"><code>SELECT id, _tile, "eo:cloud_cover"
-FROM read_parquet('s3://…/year=2026/*.parquet')
-WHERE _tile IN ('12TUR', '12TVR', '12TWR')
-  AND datetime &gt;= '2026-04-19'
-  AND datetime &lt;  '2026-04-20'</code></pre>
-      <p>From Snowline, shortened. No paid service and no server: DuckDB reads public files directly. <a href="https://github.com/itogeo/line">All the code</a></p>
-    </figure>
-  </section>
-
-  <section class="snowline">
-    <div class="text">
-      <h2>Snowline</h2>
-      <p class="lead">Where the snow is, from space.</p>
-      <p>A snow map of southwest Montana from every useful Sentinel-2 pass, checked against snow stations on the ground. Free and open source.</p>
-      <p class="links"><a class="button" href="https://line.itogeospatial.com/snow/">Open the map</a> <a href="https://line.itogeospatial.com/snow/methods.html">How it works</a> <a href="https://github.com/itogeo/line">Code</a></p>
-    </div>
-    <figure><img src="/assets/img/crazies-photo.webp" width="1300" height="1084" loading="lazy" alt="Satellite image of the Crazy Mountains under fresh snow"><figcaption>Satellite, October 16</figcaption></figure>
-    <figure><img src="/assets/img/crazies-snow.webp" width="1300" height="1084" loading="lazy" alt="The Snowline map of the same morning, with snow in blue"><figcaption>Snow map, same morning</figcaption></figure>
-  </section>
-
   <section class="data4" id="data4">
     <img src="/assets/img/livingston-map.webp" width="2200" height="1375" loading="lazy" alt="Map of Livingston, Montana, showing every lot, building, road and stream">
     <div class="text">
       <h2>Data4MT</h2>
       <p class="lead">Montana’s public records, in one map.</p>
-      <p>The map at the top of this page is a sample. Data4MT brings parcels, permits, zoning and water rights together, matched to the land they describe. By invitation for now.</p>
+      <p>Parcels, permits, zoning and water rights, matched to the land. By invitation for now.</p>
       <p class="links"><a class="button" href="mailto:itogeospatial@gmail.com?subject=Data4MT%20access">Ask for access</a></p>
     </div>
   </section>
@@ -139,60 +122,40 @@ WHERE _tile IN ('12TUR', '12TVR', '12TWR')
     <article class="tall">
       <img src="/assets/img/bozeman-creek.webp" width="1100" height="1482" loading="lazy" alt="Satellite image of Bozeman and the forested canyons south of it">
       <div><h2>Gallatin Continuity</h2>
-      <p>Follows Bozeman Creek from the mountains through town, and shows how the rules along it change. Made with the Gallatin Watershed Council.</p>
+      <p>One creek, from the mountains through town.</p>
       <p class="links"><a href="https://gwc.itogeospatial.com">Open the map</a> <a href="https://github.com/itogeo/gallatin_continuity">Code</a></p></div>
     </article>
     <article>
       <img src="/assets/img/great-falls.webp" width="1300" height="1000" loading="lazy" alt="Satellite image of strip farming around Great Falls, Montana">
       <div><h2>Montana airports</h2>
-      <p>What the state’s airports bring to its economy. Made with Zenith Economics and the MSU Geospatial Core Facility.</p>
+      <p>What airports bring to the state’s economy.</p>
       <p class="links"><a href="https://storymaps.arcgis.com/stories/534906760ca243e0b4aee889878dd74f">Open the story</a></p></div>
     </article>
     <article id="salmon">
       <img src="/assets/img/salmon.webp" width="1300" height="975" loading="lazy" alt="The Salmon River near Stanley, Idaho">
       <div><h2>Salmon River permits</h2>
-      <p>Watched Recreation.gov for cancelled river permits and sent an email when a date opened. Not running now.</p></div>
+      <p>An email when a river date opened up. Not running now.</p></div>
     </article>
   </section>
 
-  <section class="services" id="services">
-    <h2>GIS and cartography in Bozeman, Montana</h2>
-    <div><h3>Custom maps</h3><p>Clear maps for reports, websites, public meetings and print.</p></div>
-    <div><h3>Web maps and tools</h3><p>Things people open in a browser and use, with no GIS software to buy.</p></div>
-    <div><h3>GIS analysis</h3><p>Answers about land, water, habitat and buildings, with the data and method shown.</p></div>
-    <div><h3>Data pipelines</h3><p>Records, feeds and imagery gathered, cleaned, checked and kept up to date for you.</p></div>
-    <p class="links"><a class="button" href="mailto:itogeospatial@gmail.com?subject=Mapping%20project">Ask about a project</a></p>
-  </section>
-
-  <section class="about" id="about">
-    <img src="/assets/img/ian.webp" width="900" height="1022" loading="lazy" alt="Ian Van Dusen in front of red rock country">
-    <div class="text">
-      <h2>I’m Ian Van Dusen</h2>
-      <p class="lead">I started Ito Geospatial in Bozeman in 2024 to make data useful to people who don’t work with it all day.</p>
-      <p>You work with me directly, from the first question to the finished tool. I mostly use Python, SQL, JavaScript and satellite imagery, and I build on open formats, so what I make for you doesn’t lock you in.</p>
-      <p class="links"><a class="button" href="mailto:itogeospatial@gmail.com?subject=Working%20together">Email me</a> <a href="https://github.com/itogeo">See my code</a></p>
-    </div>
-  </section>
-
-  <section class="partners">
-    <h2>I’ve worked with</h2>
-    <a href="https://www.montana.edu/geospatial/"><img src="/data/partner_logos/MSU_GCF.png" width="1080" height="360" loading="lazy" alt="MSU Geospatial Core Facility"></a>
-    <a class="dark" href="https://www.zenithecon.com/"><img src="/data/partner_logos/ZenithEcon.png" width="1080" height="536" loading="lazy" alt="Zenith Economics"></a>
-    <a href="https://www.gvlt.org/"><img src="/data/partner_logos/GVLT_logo.png" width="620" height="196" loading="lazy" alt="Gallatin Valley Land Trust"></a>
-  </section>
 </main>
 
-<footer id="contact">
-  <img src="/assets/img/beartooths.webp" width="2200" height="1000" loading="lazy" alt="">
-  <div>
-    <h2>Have a project or a role in mind?</h2>
+<footer class="contact" id="contact">
+  <img src="/assets/img/ian.webp" width="900" height="1022" loading="lazy" alt="Ian Van Dusen">
+  <div class="text" id="about">
+    <h2>Ian Van Dusen</h2>
+    <p class="lead">I make maps and data tools in Bozeman, Montana. GIS, cartography, satellite imagery, and the code behind them.</p>
     <p><a class="mail" href="mailto:itogeospatial@gmail.com">itogeospatial@gmail.com</a></p>
-    <p class="small">© 2026 Ito Geospatial LLC, Bozeman, Montana. <a href="https://github.com/itogeo">GitHub</a></p>
+    <p class="links"><a class="button" href="mailto:itogeospatial@gmail.com?subject=Hello%20Ian">Email me</a> <button id="copy" type="button">Copy address</button> <a href="https://github.com/itogeo">GitHub</a></p>
+    <p class="with">Work with <a href="https://www.montana.edu/geospatial/">MSU Geospatial Core Facility</a>, <a href="https://www.zenithecon.com/">Zenith Economics</a>, <a href="https://www.gvlt.org/">Gallatin Valley Land Trust</a> and Gallatin Watershed Council.</p>
+  </div>
+  <div class="end">
+    <p class="small">© 2026 Ito Geospatial LLC</p>
     <details class="small" id="sources">
       <summary>Data sources and licenses</summary>
-      <p>Aerial photo: USDA and USGS, The National Map. Elevation: USGS 3DEP. Property lines, public land, roads, addresses, streams and soils: Montana State Library, with NRCS soils and Montana Department of Revenue records. Farm fields: Montana DNRC and the University of Montana Climate Office. Water rights and flood zones: Montana DNRC. Winter range and fishing access: Montana Fish, Wildlife &amp; Parks. Wetland: U.S. Fish and Wildlife Service. Power lines, bridges, dams and the river gauge: federal inventories.</p>
+      <p>Aerial photo: USDA and USGS, The National Map. Elevation: USGS 3DEP and SRTM, partly through Mapzen terrain tiles on AWS. Property lines, public land, roads, addresses, streams and soils: Montana State Library, with NRCS soils and Montana Department of Revenue records. Farm fields: Montana DNRC and the University of Montana Climate Office. Water rights and flood zones: Montana DNRC. Winter range and fishing access: Montana Fish, Wildlife &amp; Parks. Wetland: U.S. Fish and Wildlife Service. Power lines, bridges, dams and the river gauge: federal inventories.</p>
       <p>Building outlines: Oak Ridge National Laboratory and FEMA, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, recolored. Bozeman building years: Montana Department of Revenue. Some of those positions come from <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> and Microsoft through the <a href="https://overturemaps.org">Overture Maps Foundation</a>, under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>, and the <a href="/assets/bozeman-buildings.bin" download>position file</a> is offered under the same license.</p>
-      <p>Satellite images contain modified Copernicus Sentinel data 2026, and NASA Earth Observatory / USGS Landsat images. Salmon River photo by <a href="https://www.flickr.com/photos/treegrow/15206299986/">Katja Schulz</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped. Map software: <a href="/assets/maplibre/LICENSE.txt">MapLibre</a>. Typeface: <a href="/assets/fonts/OFL.txt">Host Grotesk</a>.</p>
+      <p>Snow depth: USDA NRCS SNOTEL. Wind: Montana Mesonet and other stations listed on Snowline. Satellite images contain modified Copernicus Sentinel data 2026, and NASA Earth Observatory / USGS Landsat images. Salmon River photo by <a href="https://www.flickr.com/photos/treegrow/15206299986/">Katja Schulz</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped. Map software: <a href="/assets/maplibre/LICENSE.txt">MapLibre</a>. Typeface: <a href="/assets/fonts/OFL.txt">Host Grotesk</a>.</p>
       <p>These maps are for information only. They are not a legal survey and are not suitable for legal, engineering or surveying use. The agencies named here do not endorse this site.</p>
     </details>
   </div>
@@ -210,6 +173,19 @@ WHERE _tile IN ('12TUR', '12TVR', '12TWR')
   });
   hero.addEventListener('slide', e => move(e.detail));
   move(47);
+}
+{
+  // Copy the email address, for people whose mail links open nothing
+  const copy = document.getElementById('copy');
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('itogeospatial@gmail.com'); copy.textContent = 'Copied'; } catch { copy.textContent = 'Select the address above'; }
+    setTimeout(() => { copy.textContent = 'Copy address'; }, 2500);
+  });
+}
+{
+  // Snowline's live map loads only when the reader gets near it
+  const near = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { near.disconnect(); import('/assets/snow.js'); } }, { rootMargin: '900px' });
+  near.observe(document.getElementById('snow'));
 }
 {
   // Opening the sources link opens the panel too

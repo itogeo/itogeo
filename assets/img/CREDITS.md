@@ -8,7 +8,7 @@
 | livingston-map.webp | Drawn from public data over a darkened aerial photo | Montana State Library (MSDI), USFWS wetlands, FEMA USA Structures, USGS |
 | ../maplibre/ | MapLibre GL JS 6.23.1 | BSD 3-Clause, LICENSE.txt in the folder |
 | ../bozeman-buildings.bin | 29,035 building points and the year each was built, 1860 to 2026 | Years: Montana Department of Revenue. Positions: partly Overture Maps (OpenStreetMap, Microsoft), ODbL 1.0, so this file is offered under ODbL 1.0. A building with no recorded year is left out, and so is one that no longer stands |
-| crazies-photo.webp, crazies-snow.webp | Crazy Mountains, Sentinel-2, 2026-10-16, and the Snowline map of that pass. Area -110.60, 45.87, -109.95, 46.25 | Snowline (https://github.com/itogeo/line). Contains modified Copernicus Sentinel data 2026, processed by ESA |
+| snowline.webp | Still of the live Snowline section, shown until it loads or if it cannot. 2026-12-24 | Snowline (https://github.com/itogeo/line): modified Copernicus Sentinel data, USDA NRCS SNOTEL, Montana Mesonet and other wind stations, Mapzen terrain tiles |
 | bozeman-creek.webp | Sentinel-2, 2026-10-03. Area -111.28, 45.40, -110.92, 45.74 | same |
 | great-falls.webp | Landsat 8, 2024-06-14 | NASA Earth Observatory / USGS, https://earthobservatory.nasa.gov/images/154401 |
 | beartooths.webp | Landsat 8, 2018 | NASA Earth Observatory / USGS, https://earthobservatory.nasa.gov/images/146650 |

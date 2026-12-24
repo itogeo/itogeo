@@ -51,7 +51,7 @@ const KEY = {
 };
 const BASE = ['contours', 'streams', 'water', 'roads', 'roads-case', 'n-water', 'n-roads', 'n-contours', 'parcels-hit'];
 const VIEWS = {
-  all: { show: LAYERS.map(l => l.id).filter(id => !['winter', 'soils'].includes(id)), key: ['fields', 'buildings', 'business', 'school', 'civic', 'parcels', 'roads', 'power', 'water', 'wetlands', 'flood', 'public', 'fishing', 'rights'] },
+  all: { show: LAYERS.map(l => l.id).filter(id => !['winter', 'soils'].includes(id)), key: [] },
   build: { show: ['flood', 'wetlands', 'parcels', 'buildings'], key: ['flood', 'wetlands', 'riverside', 'water'], strong: { flood: .5 } },
   farm: { show: ['soils', 'fields-edge', 'fields', 'rights'], key: ['fields', 'prime', 'other', 'rights', 'water'] },
   protect: { show: ['public', 'public-edge', 'fishing', 'n-fishing'], key: ['public', 'fishing', 'water'], strong: { public: .42 } },
