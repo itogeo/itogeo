@@ -183,7 +183,7 @@ nav .reach:hover{background:#fff;text-decoration:none}
 @media(max-width:1200px){.caption{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:960px){
   #dig{transform:none!important;left:var(--gut);top:40%;margin:0}
-  #info{bottom:200px}
+  #info{top:46%;bottom:200px}
   .data4{grid-template-columns:minmax(0,1fr)}
   .stage{min-height:0}
   .stack{width:min(92vw,560px);margin:20px auto 0}
@@ -210,7 +210,7 @@ nav .reach:hover{background:#fff;text-decoration:none}
   .views button{flex:none}
   #key{gap:2px 12px}
   .hero .tools{top:auto;bottom:230px}
-  #info{top:88px;bottom:0;width:calc(100% - 2*var(--gut))}
+  #info{bottom:0;width:calc(100% - 2*var(--gut))}
   #info-body{display:block}
   figcaption{padding:8px 10px;font-size:14px}
   .more{grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(400px,64svh)}

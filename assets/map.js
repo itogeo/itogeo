@@ -58,6 +58,9 @@ const LAYERS = [
   label('n-water', 'streams', ['get', 'name'], '#a5dcf3', { 'symbol-placement': 'line', 'symbol-spacing': 420, 'text-letter-spacing': .04 }),
   label('n-roads', 'roads', ['get', 'name'], '#fff', { 'symbol-placement': 'line', 'symbol-spacing': 320, 'text-size': 12 }, 14.6),
   { ...label('n-fishing', 'fishing', ['get', 'name'], DARK, {}, 12.5), paint: { 'text-color': DARK } },
+  // The property that was clicked
+  src('picked-case', 'parcels', 'line', { 'line-color': DARK, 'line-width': 8 }, { filter: ['==', ['get', 'i'], 0], layout: { 'line-join': 'round' } }),
+  src('picked', 'parcels', 'line', { 'line-color': '#fff', 'line-width': 4 }, { filter: ['==', ['get', 'i'], 0], layout: { 'line-join': 'round' } }),
   // Unseen copies, so a click finds everything at a spot whichever view is showing
   ...['rock', 'districts', 'wild', 'zoning', 'soils', 'fields', 'channel', 'flood', 'wetlands', 'water', 'fishing', 'public', 'sewer', 'parcels', 'buildings'].map(n => src('hit-' + n, n, 'fill', { 'fill-opacity': 0 })),
   ...['fish', 'streams', 'traffic', 'roads', 'power', 'table'].map(n => src('hit-' + n, n, 'line', { 'line-opacity': 0, 'line-width': 12 })),
@@ -73,7 +76,7 @@ const KEY = {
 };
 const crops = ['wheat', 'barley', 'alfalfa', 'hay', 'potato', 'peas', 'corn'];
 const HIT = LAYERS.map(l => l.id).filter(id => id.startsWith('hit-'));
-const BASE = ['streams', 'water', 'roads', 'roads-case', 'n-water', 'n-roads', ...HIT];
+const BASE = ['streams', 'water', 'roads', 'roads-case', 'n-water', 'n-roads', 'picked-case', 'picked', ...HIT];
 const VIEWS = {
   all: { show: ['fields', 'grain', 'fields-edge', 'wetlands', 'fish', 'parcels', 'power', 'buildings', 'spots', 'fishing', 'n-fishing'], key: [...crops, 'wetlands', 'trout'] },
   nature: { at: [-111.338, 45.832], wide: 27000, show: ['wild', 'wetlands', 'fish', 'fishing', 'n-fishing'], key: ['moose', 'mule', 'turkey', 'pheasant', 'trout', 'wetlands', 'riverside'] },
@@ -118,6 +121,9 @@ const follow = (a, b) => a.on('move', e => {
 });
 follow(photo, data); follow(data, photo);
 
+const pick = i => { for (const id of ['picked-case', 'picked']) data.setFilter(id, ['==', ['get', 'i'], i]); };
+const close = () => { info.hidden = true; pick(0); };
+
 // View buttons
 const buttons = [...document.querySelectorAll('[data-view]')], key = document.getElementById('key');
 const choose = name => {
@@ -126,10 +132,11 @@ const choose = name => {
   for (const id of ['flood']) data.setPaintProperty(id, 'fill-opacity', v.strong?.[id] ?? LAYERS.find(l => l.id === id).paint['fill-opacity']);
   for (const b of buttons) b.setAttribute('aria-pressed', b.dataset.view === name);
   key.replaceChildren(...v.key.map(k => { const li = document.createElement('li'); li.textContent = KEY[k][0]; li.style.setProperty('--c', KEY[k][1]); return li; }));
-  info.hidden = true;
+  close();
 };
 // Each button also moves to where its subject shows best
-const go = (v, duration = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1100) => data.easeTo({ center: v.at ?? HOME, zoom: homeZoom(v.wide), duration });
+const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const go = (v, duration = still() ? 0 : 1100) => data.easeTo({ center: v.at ?? HOME, zoom: homeZoom(v.wide), duration });
 for (const b of buttons) b.addEventListener('click', () => {
   choose(b.dataset.view); go(VIEWS[b.dataset.view]); place();
   if (+hero.style.getPropertyValue('--v') > 50) hero.dispatchEvent(new CustomEvent('slide', { detail: 40 }));
@@ -137,8 +144,12 @@ for (const b of buttons) b.addEventListener('click', () => {
 
 // Click anywhere: every record at that spot, from the wildlife down to the bedrock
 const n = v => Number(v).toLocaleString('en-US'), acres = p => p.acres ? `${n(p.acres)} acres` : '';
+const upper = s => s ? s[0].toUpperCase() + s.slice(1) : s;
 const lower = s => s ? s[0].toLowerCase() + s.slice(1) : s;
 const GROUPS = [
+  ['This property', '#fff', {
+    parcels: p => [p.addr || 'No street address', [acres(p), p.type && p.type.toLowerCase(), p.sub, p.farm && `farm use: ${p.farm}`]],
+  }],
   ['Living here', '#8fae5a', {
     wild: null,
     fish: p => [`Fish in ${p.name}`, [p.fish]],
@@ -146,7 +157,6 @@ const GROUPS = [
   ['On the land', '#f0c04a', {
     fields: p => [p.crop || 'Farm field', [lower(p.kind), acres(p)]],
     buildings: p => [p.kind === 'Unclassified' ? 'Building' : p.kind, [p.sqft && `${n(p.sqft)} sq ft footprint`, p.ft && `about ${p.ft} ft tall`]],
-    parcels: p => ['Property', [acres(p), p.type && p.type.toLowerCase(), p.sub, p.farm && `farm use: ${p.farm}`]],
     zoning: p => ['Zoning', [p.name, p.by]],
     schools: p => [p.name, [p.kids && `${n(p.kids)} students`]],
     districts: null,
@@ -202,7 +212,7 @@ const body = document.getElementById('info-body');
 let turn = 0;
 const ask = async lngLat => {
   const { x, y } = data.project(lngLat), mine = ++turn, near = data.queryRenderedFeatures([[x - 5, y - 5], [x + 5, y + 5]], { layers: HIT }), exact = data.queryRenderedFeatures([x, y], { layers: HIT });
-  let count = 0;
+  let count = 0, picked = 0;
   const parts = [];
   for (const [title, color, say] of GROUPS) {
     const rows = [];
@@ -213,13 +223,17 @@ const ask = async lngLat => {
       const names = [...new Set(found.map(f => f.properties.name))];
       if (id === 'wild') { count += names.length; rows.push(['Animals in range', [names.join(', ')]]); }
       else if (id === 'districts') { count += names.length; rows.push(['School districts', [names.join(', ')]]); }
-      else { count++; rows.push(say[id](found[0].properties)); }
+      else if (id !== 'parcels') { count++; rows.push(say[id](found[0].properties)); }
+      if (id !== 'parcels') continue;
+      const p = (found.find(f => f.properties.owner) ?? found[0]).properties, { owner, mail } = p;
+      count++; picked = p.i; rows.push(say.parcels(p));
+      if (owner || mail) rows.push(['Ownership', [owner && (owner === 'private' ? 'private owner' : owner), mail && `tax mail goes to ${mail}`]]);
     }
     const last = title === 'Below the surface';
     if (!rows.length && !last) continue;
     const box = make('section'), ul = make('ul');
     box.style.setProperty('--c', color);
-    for (const [head, more] of rows) { const li = make('li'); li.append(make('b', head), ' ', more.filter(Boolean).join(', ')); ul.append(li); }
+    for (const [head, more] of rows) { const li = make('li'); li.append(make('b', head), ' ', upper(more.filter(Boolean).join(', '))); ul.append(li); }
     box.append(make('h3', title), ul); parts.push(box);
     if (last) core(lngLat).then(c => { if (c && mine === turn) { body.append(c); total.textContent = `${count + 1} records at this spot`; } });
   }
@@ -227,8 +241,20 @@ const ask = async lngLat => {
   total.textContent = `${count} records at this spot`;
   body.replaceChildren(...parts);
   info.hidden = false; info.scrollTop = 0;
-  pin.lngLat = lngLat; place();
+  pin.lngLat = lngLat; place(); pick(picked);
   hero.classList.add('exploring');
+  // Keep the spot in sight: beside the panel, or above it on a phone
+  const h = hero.getBoundingClientRect(), r = info.getBoundingClientRect(), above = r.width > h.width * .7;
+  if (above ? y > r.top - h.top - 40 || y < 100 : x < r.right - h.left + 40) {
+    const to = above ? [0, (r.top - h.top + 90) / 2 - h.height / 2] : [(r.right - h.left + h.width) / 2 - h.width / 2, y - h.height / 2];
+    data.easeTo({ center: lngLat, offset: to, duration: still() ? 0 : 700 });
+    data.once('moveend', () => { if (mine === turn) reveal(); });
+  } else reveal();
+};
+// Pull the photo back if it covers the property that was clicked
+const reveal = () => {
+  const at = data.project(pin.lngLat).x / hero.clientWidth * 100;
+  if (parseFloat(getComputedStyle(hero).getPropertyValue('--v')) > at - 12) hero.dispatchEvent(new CustomEvent('slide', { detail: Math.max(4, at - 32) }));
 };
 const dot = document.getElementById('pin'), pin = { lngLat: null }, dig = document.getElementById('dig'), START = [-111.3445, 45.8349];
 const place = () => {
@@ -241,13 +267,13 @@ const place = () => {
 };
 photo.on('click', e => ask(e.lngLat)); data.on('click', e => ask(e.lngLat)); data.on('move', place);
 dig.addEventListener('click', () => ask({ lng: START[0], lat: START[1] }));
-info.querySelector('button').addEventListener('click', () => { info.hidden = true; place(); });
+info.querySelector('button').addEventListener('click', () => { close(); place(); });
 
 document.getElementById('in').addEventListener('click', () => { hero.classList.add('exploring'); data.zoomIn(); });
 document.getElementById('out').addEventListener('click', () => { hero.classList.add('exploring'); data.zoomOut(); });
 document.getElementById('home').addEventListener('click', () => {
-  hero.classList.remove('exploring'); info.hidden = true; place(); choose('all');
-  data.easeTo({ center: HOME, zoom: homeZoom(), duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 700 });
+  hero.classList.remove('exploring'); choose('all'); place();
+  data.easeTo({ center: HOME, zoom: homeZoom(), duration: still() ? 0 : 700 });
 });
 addEventListener('resize', () => { if (!hero.classList.contains('exploring')) data.jumpTo({ center: HOME, zoom: homeZoom() }); place(); });
 
