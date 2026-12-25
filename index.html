@@ -37,7 +37,7 @@
     <div class="map" id="data-map"></div>
   </div>
   <div id="pin" hidden></div>
-  <button id="dig" type="button">What’s below the surface here?</button>
+  <button id="dig" type="button">Dig here</button>
   <div class="line"><button id="swipe" type="button" role="slider" aria-label="Slide between the aerial photo and the map" aria-valuemin="0" aria-valuemax="100" aria-valuenow="47"></button></div>
 
   <nav aria-label="Main">
@@ -53,23 +53,21 @@
   </div>
   <aside id="info" aria-live="polite" hidden>
     <button type="button" aria-label="Close">×</button>
-    <h2>Everything here</h2>
-    <p id="info-count"></p>
+    <h2 id="info-title"></h2>
     <div id="info-body"></div>
   </aside>
   <div class="caption">
     <div class="views" role="group" aria-label="Choose what the map shows">
       <button type="button" data-view="all" aria-pressed="true">Everything</button>
-      <button type="button" data-view="nature" aria-pressed="false">Nature</button>
       <button type="button" data-view="farms" aria-pressed="false">Farms</button>
+      <button type="button" data-view="nature" aria-pressed="false">Nature</button>
       <button type="button" data-view="water" aria-pressed="false">Water</button>
-      <button type="button" data-view="zoning" aria-pressed="false">Zoning</button>
-      <button type="button" data-view="schools" aria-pressed="false">Schools</button>
+      <button type="button" data-view="town" aria-pressed="false">Town</button>
       <button type="button" data-view="infra" aria-pressed="false">Infrastructure</button>
       <button type="button" data-view="under" aria-pressed="false">Underground</button>
     </div>
     <ul id="key"></ul>
-    <p>Manhattan, Montana. Click anywhere to dig down. I collect and host this data, and can do it for your area. <a href="#sources">Sources</a></p>
+    <a href="#sources">Sources</a>
   </div>
 </header>
 
@@ -173,8 +171,8 @@
     <p class="small">© 2026 Ito Geospatial LLC</p>
     <details class="small" id="sources">
       <summary>Data sources and licenses</summary>
-      <p>Aerial photo: USDA and USGS, The National Map. Elevation: USGS 3DEP and SRTM, partly through Mapzen terrain tiles on AWS. Property lines, roads, streams and soils: Montana State Library, with NRCS soils and Montana Department of Revenue records. Farm fields: Montana Statewide Irrigation Dataset, Montana DNRC. Crops: USDA NASS Cropland Data Layer 2025, an estimate from satellite images, so some fields will be wrong. Water rights and flood zones: Montana DNRC. Wildlife ranges, fish and fishing access: Montana Fish, Wildlife &amp; Parks; ranges are broad, not sightings. Wells and drillers’ logs: Montana Bureau of Mines and Geology, Ground Water Information Center, June 2026, only wells with a measured position. Rock units: USGS State Geologic Map Compilation. Groundwater, river movement zones, septic and sewer: Gallatin County. Zoning: Town of Manhattan, City of Belgrade and Gallatin County maps. Schools: National Center for Education Statistics. Traffic: Federal Highway Administration. Wetland: U.S. Fish and Wildlife Service. Power lines, bridges, dams and the river gauge: federal inventories.</p>
-      <p>Data4MT sheets, collected to December 2026: City of Bozeman zoning, permits and planning files, and the Gallatin County recorder’s index. Building outlines: Oak Ridge National Laboratory and FEMA, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, recolored. Bozeman building years: Montana Department of Revenue. Some of those positions come from <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> and Microsoft through the <a href="https://overturemaps.org">Overture Maps Foundation</a>, under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>, and the <a href="/assets/bozeman-buildings.bin" download>position file</a> is offered under the same license.</p>
+      <p>Aerial photo: USDA and USGS, The National Map. Elevation: USGS 3DEP and SRTM, partly through Mapzen terrain tiles on AWS. Property lines, roads, streams and soils: Montana State Library, with NRCS soils and Montana Department of Revenue records. Farm fields: Montana Statewide Irrigation Dataset, Montana DNRC. Crops: USDA NASS Cropland Data Layer 2025, an estimate from satellite images, so some fields will be wrong. Water rights and flood zones: Montana DNRC. Wildlife ranges, fish and fishing access: Montana Fish, Wildlife &amp; Parks; ranges are broad, not sightings. Wells and drillers’ logs: Montana Bureau of Mines and Geology, Ground Water Information Center, June 2026, only wells with a measured position. Rock units: USGS State Geologic Map Compilation. Groundwater, river movement zones and sewer: Gallatin County. Zoning: Town of Manhattan, City of Belgrade and Gallatin County maps. Schools: National Center for Education Statistics. Wetland: U.S. Fish and Wildlife Service. Traffic: Federal Highway Administration. Railroad: Federal Railroad Administration. Planned bridge work: Montana Department of Transportation. Power lines, bridges, dams and the river gauge: federal inventories.</p>
+      <p>Data4MT sheets, collected to December 2026: City of Bozeman zoning, permits and planning files, and the Gallatin County recorder’s index. Building outlines: Oak Ridge National Laboratory and FEMA, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, recolored. Bozeman building years: Montana Department of Revenue, over State Library roads and streams. Some of those positions come from <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> and Microsoft through the <a href="https://overturemaps.org">Overture Maps Foundation</a>, under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>, and the <a href="/assets/bozeman-buildings.bin" download>position file</a> is offered under the same license.</p>
       <p>Snow depth: USDA NRCS SNOTEL. Wind: Montana Mesonet and other stations listed on Snowline. Satellite images contain modified Copernicus Sentinel data 2026, and NASA Earth Observatory / USGS Landsat images. Salmon River photo by <a href="https://www.flickr.com/photos/treegrow/15206299986/">Katja Schulz</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped. Map software: <a href="/assets/maplibre/LICENSE.txt">MapLibre</a>. Typeface: <a href="/assets/fonts/OFL.txt">Host Grotesk</a>.</p>
       <p>These maps are for information only. They are not a legal survey and are not suitable for legal, engineering or surveying use. The agencies named here do not endorse this site.</p>
     </details>
@@ -214,6 +212,7 @@
 }
 {
   // Building positions under ODbL 1.0, see Data sources. Buildings sorted by year: x and y as 16-bit fractions of the frame, then one byte per building for years since 1860.
+  const base = new Image(), PLACES = [['Downtown', .7061, .5175], ['Montana State', .671, .604], ['Interstate 90', .842, .575]];
   const cv = document.getElementById('growth'), g = cv.getContext('2d'), play = document.getElementById('play');
   const year = document.getElementById('year'), count = document.getElementById('count');
   const FIRST = 1860, LAST = 2026, LENGTH = 15000, ASPECT = 1.6468;
@@ -239,11 +238,14 @@
     g.fillStyle = '#14120f'; g.fillRect(0, 0, w, h);
     if (!n) return;
     const W = Math.max(w, h * ASPECT), H = W / ASPECT, left = (w - W) * .86, top = (h - H) / 2, r = Math.max(1.5, W / 760);
+    if (base.naturalWidth) g.drawImage(base, left, top, W, H);
     let i = 0;
     for (const [until, color] of [[now - 40, '#a8957a'], [now - 6, '#f3d9b1'], [now, '#53b4d9']]) {
       g.fillStyle = color;
       for (; i < n && FIRST + yrs[i] <= until; i++) g.fillRect(left + xy[2 * i] / 65535 * W, top + xy[2 * i + 1] / 65535 * H, r, r);
     }
+    g.font = '500 14px "Host Grotesk",system-ui,sans-serif'; g.textAlign = 'center'; g.lineWidth = 4; g.lineJoin = 'round'; g.strokeStyle = '#14120fcc'; g.fillStyle = '#d8d2c6';
+    for (const [name, x, y] of PLACES) { g.strokeText(name, left + x * W, top + y * H); g.fillText(name, left + x * W, top + y * H); }
     year.textContent = Math.floor(now); when.value = Math.floor(now); when.setAttribute('aria-valuetext', `${Math.floor(now)}`); drawBars(d);
     count.textContent = i.toLocaleString('en-US');
   };
@@ -262,6 +264,7 @@
   const load = new IntersectionObserver(async e => {
     if (!e.some(x => x.isIntersecting)) return;
     load.disconnect();
+    base.onload = () => { if (!raf) draw(); }; base.src = '/assets/img/bozeman-base.webp';
     try {
       const r = await fetch('/assets/bozeman-buildings.bin');
       if (!r.ok) throw new Error(r.status);

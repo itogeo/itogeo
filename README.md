@@ -14,7 +14,7 @@ Preview: `python3 -m http.server 8090`, then open http://localhost:8090.
 |---|---|
 | Any words on the page | `index.html`. The three services are in the `intro` section |
 | Front map buttons, colors and what each one shows | `VIEWS`, `KEY` and `LAYERS` in `assets/map.js` |
-| The panel that opens on a click | `GROUPS` in `assets/map.js` |
+| The panel that opens on a click | `SAY` (words) and `block` (the drawing) in `assets/map.js` |
 | Raw records in the Data4MT stack | `assets/stack.json` (sheets are `assets/img/stack-*.webp`) |
 | Photo and email | `assets/img/ian.webp`, and search `index.html` for `itogeospatial@gmail.com` |
 
